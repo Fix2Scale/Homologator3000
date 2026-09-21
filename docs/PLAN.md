@@ -19,6 +19,8 @@ Hito inmediato: revisión de estructura con Felipe el lunes 21 sep 4 p. m. Entre
 | Salida | Fila asignatura externa ↔ asignatura FUA, créditos, nota | Formato FO-GAP-01 (Excel) + observaciones + totales |
 | Cierre | Registro en Escolaris | Registro en Escolaris |
 
+**Escenario C: traslado (el más frecuente).** El estudiante venía cursando la misma carrera u otra afín en otra IES y no terminó. No hay diploma ni acta: sólo certificado de calificaciones y contenidos programáticos. Se homologa asignatura por asignatura contra el plan destino y el resultado define en qué semestre queda ubicado. Añadido el 21 sep por indicación de Víctor.
+
 Reglas implícitas del caso real (Anexo 7, SENA → Ing. Química):
 - Sólo asignaturas FUA desde 6.º semestre; nota SENA 4.5 → 3,5 fija; 1 crédito ≈ 48 h; práctica 880 h → Electiva Profesional III; 18/175 créditos (10,3 %); relación n:m entre competencias y asignaturas.
 

@@ -1,6 +1,9 @@
+"use client";
 import { Encabezado, Hoja, Boton, Estado } from "@/components/ui";
 import { MapaPlan } from "@/components/mapa-plan";
-import { solicitudesDemo, asignaturasDemo, equivalenciasDemo, resumenDemo, programaDemo } from "@/lib/demo";
+import { solicitudesDemo, asignaturasDemo, equivalenciasDemo, resumenDemo } from "@/lib/demo";
+import { usePrograma } from "@/lib/programas-store";
+import { Vacio } from "@/components/ui";
 import { Plus, ArrowRight, Upload } from "lucide-react";
 import Link from "next/link";
 
@@ -13,12 +16,14 @@ const siguientePaso: Record<string, { texto: string; href: (id: string) => strin
 };
 
 export default function Inicio() {
+  const { activo } = usePrograma();
+  if (!activo.conDatos) return <InicioVacio nombre={activo.nombre} />;
   const pendientes = solicitudesDemo.filter((s) => !["aprobada", "cerrada", "rechazada"].includes(s.estado));
   const porDecidir = equivalenciasDemo.filter((e) => !e.veredicto_humano).length;
   const conSyllabus = asignaturasDemo.filter((a) => a.syllabus === "cargado").length;
   return (
     <>
-      <Encabezado titulo="Hay trabajo esperando tu decisión." sub={`${pendientes.length} solicitudes en curso en ${programaDemo.nombre}. Cada una te dice cuál es el siguiente paso.`} accion={<Boton href="/solicitudes/nueva" tam="lg"><Plus size={18} /> Nueva homologación</Boton>} />
+      <Encabezado titulo="Hay trabajo esperando tu decisión." sub={`${pendientes.length} solicitudes en curso en ${activo.nombre}. Cada una te dice cuál es el siguiente paso.`} accion={<Boton href="/solicitudes/nueva" tam="lg"><Plus size={18} /> Nueva homologación</Boton>} />
 
       <Hoja relleno={false} className="mb-6">
         <div className="px-6 py-4 border-b border-[var(--regla)] flex items-baseline justify-between"><h2 className="text-lg font-semibold">Solicitudes en curso</h2><Link href="/solicitudes" className="text-sm text-[var(--acta)]">Ver todas</Link></div>
@@ -41,7 +46,7 @@ export default function Inicio() {
 
       <div className="grid md:grid-cols-3 gap-6">
         <Hoja className="md:col-span-2">
-          <div className="flex items-baseline justify-between mb-4"><h2 className="text-lg font-semibold">Plan de {programaDemo.nombre}</h2><span className="text-sm text-[var(--tinta-2)]">{conSyllabus} de {asignaturasDemo.length} syllabus cargados</span></div>
+          <div className="flex items-baseline justify-between mb-4"><h2 className="text-lg font-semibold">Plan de {activo.nombre}</h2><span className="text-sm text-[var(--tinta-2)]">{conSyllabus} de {asignaturasDemo.length} syllabus cargados</span></div>
           <MapaPlan asignaturas={asignaturasDemo} colorDe={(a) => (a.syllabus === "cargado" ? "syllabus" : "sin_syllabus")} leyenda={["syllabus", "sin_syllabus"]} />
           <div className="mt-5 flex flex-wrap gap-2">
             <Boton href="/plan" variante="secundario"><Upload size={16} /> Cargar syllabus</Boton>
@@ -54,6 +59,17 @@ export default function Inicio() {
           <div><div className="text-sm text-[var(--tinta-2)]">Tiempo por homologación</div><div className="display text-4xl font-semibold mt-1">~1 h <span className="text-base text-[var(--tinta-3)] font-normal line-through">4 h</span></div></div>
         </Hoja>
       </div>
+    </>
+  );
+}
+
+function InicioVacio({ nombre }: { nombre: string }) {
+  return (
+    <>
+      <Encabezado titulo={`${nombre} está listo para empezar.`} sub="Todavía no tiene plan de estudios ni solicitudes. El orden recomendado es: primero el plan, luego las reglas, y ya puedes recibir aspirantes." />
+      <Hoja>
+        <Vacio titulo="Primer paso: cargar el plan de estudios" texto="Sin las asignaturas y sus syllabus la IA no tiene contra qué comparar. Toma unos minutos si tienes los archivos a la mano." accion={<Boton href="/plan" tam="lg">Cargar plan de estudios <ArrowRight size={18} /></Boton>} />
+      </Hoja>
     </>
   );
 }

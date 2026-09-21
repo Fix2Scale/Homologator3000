@@ -1,5 +1,6 @@
+"use client";
 import { Encabezado, Hoja, Boton, Pasos, Ayuda } from "@/components/ui";
-import { programaDemo } from "@/lib/demo";
+import { usePrograma } from "@/lib/programas-store";
 
 const input = "w-full rounded-lg border border-[var(--regla)] bg-[var(--hoja)] px-4 py-3 text-[15px] focus:border-[var(--acta)]";
 function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string; children: React.ReactNode }) {
@@ -7,6 +8,7 @@ function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string
 }
 
 export default function NuevaSolicitud() {
+  const { programas, activo } = usePrograma();
   return (
     <>
       <Encabezado titulo="Nueva homologación" sub="Tres datos y listo. Los documentos se suben en el siguiente paso." volver={{ href: "/solicitudes", texto: "Solicitudes" }} />
@@ -14,8 +16,8 @@ export default function NuevaSolicitud() {
       <div className="grid md:grid-cols-3 gap-6">
         <Hoja className="md:col-span-2 space-y-5">
           <Campo etiqueta="¿Qué quiere homologar el aspirante?">
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[["programa", "Un programa completo", "Trae un título de otra institución y quiere que se le reconozcan todas las asignaturas posibles."], ["asignatura", "Una o pocas asignaturas", "Cursó materias sueltas, por ejemplo en un intercambio."]].map(([v, t, d], i) => (
+            <div className="grid sm:grid-cols-3 gap-3">
+              {[["transferencia", "Se traslada de otra universidad", "Venía cursando la misma carrera u otra parecida y no terminó. Trae notas y contenidos, no diploma. Es el caso más frecuente."], ["programa", "Ya tiene un título", "Terminó un programa en otra institución, por ejemplo una tecnología, y quiere que se le reconozca lo posible."], ["asignatura", "Una o pocas asignaturas", "Cursó materias sueltas, por ejemplo en un intercambio o un curso."]].map(([v, t, d], i) => (
                 <label key={v} className={`border rounded-xl p-4 cursor-pointer hover:border-[var(--acta)] ${i === 0 ? "border-[var(--acta)] bg-[var(--acta-2)]" : "border-[var(--regla)]"}`}>
                   <input type="radio" name="tipo" value={v} defaultChecked={i === 0} className="sr-only" /><div className="font-medium">{t}</div><div className="text-sm text-[var(--tinta-2)] mt-1">{d}</div>
                 </label>
@@ -28,7 +30,7 @@ export default function NuevaSolicitud() {
             <Campo etiqueta="Número"><input className={`${input} mono`} placeholder="1.033.754.458" /></Campo>
           </div>
           <Campo etiqueta="Institución de origen" ayuda="Empieza a escribir y elige de la lista oficial del Ministerio (SNIES). Si es extranjera o no aparece, escríbela completa."><input className={input} placeholder="SENA, Universidad Nacional, Universidad de Buenos Aires…" /></Campo>
-          <Campo etiqueta="Programa al que aspira"><select className={input} defaultValue="IQ"><option value="IQ">{programaDemo.nombre} · plan {programaDemo.plan.version}</option></select></Campo>
+          <Campo etiqueta="Programa al que aspira" ayuda={programas.some((p) => !p.conDatos) ? "Los programas sin plan de estudios cargado no pueden recibir solicitudes todavía." : undefined}><select className={input} defaultValue={activo.conDatos ? activo.id : programas.find((p) => p.conDatos)?.id}>{programas.map((p) => <option key={p.id} value={p.id} disabled={!p.conDatos}>{p.nombre} · plan {p.planVersion}{p.conDatos ? "" : " · sin plan cargado"}</option>)}</select></Campo>
           <div className="pt-2 flex gap-3"><Boton tam="lg" href="/solicitudes/sol-003">Continuar a documentos →</Boton><Boton variante="fantasma" href="/solicitudes">Cancelar</Boton></div>
         </Hoja>
         <div className="space-y-4">

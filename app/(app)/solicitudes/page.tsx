@@ -14,7 +14,7 @@ export default function Solicitudes() {
                 <a href={`/solicitudes/${s.id}`} className="flex flex-col sm:flex-row sm:items-center gap-3 px-6 py-4 border-t border-[var(--regla)] first:border-t-0 hover:bg-[var(--hoja-2)]">
                   <div className="flex-1 min-w-0">
                     <div className="font-medium">{s.aspirante} <span className="text-[var(--tinta-3)] mono text-sm ml-1">{s.documento}</span></div>
-                    <div className="text-sm text-[var(--tinta-2)]">{s.tipo === "programa" ? "Programa completo" : "Una asignatura"} · {s.programa_origen} · {s.institucion_origen.split(" — ")[0]}</div>
+                    <div className="text-sm text-[var(--tinta-2)]">{s.tipo === "programa" ? "Programa completo" : s.tipo === "transferencia" ? "Traslado sin título" : "Una asignatura"} · {s.programa_origen} · {s.institucion_origen.split(" — ")[0]}</div>
                   </div>
                   <div className="text-xs text-[var(--tinta-3)] mono">{s.creada}</div>
                   <Estado e={s.estado} />

@@ -3,7 +3,12 @@ import { Encabezado, Hoja, Boton, Pasos, Ayuda, Estado } from "@/components/ui";
 import { solicitudesDemo } from "@/lib/demo";
 import { FileText, Sparkles, ArrowRight, CheckCircle2, Circle, Upload } from "lucide-react";
 
-const requisitos: Record<"programa" | "asignatura", { tipo: string; nombre: string; que: string }[]> = {
+const requisitos: Record<"programa" | "asignatura" | "transferencia", { tipo: string; nombre: string; que: string }[]> = {
+  transferencia: [
+    { tipo: "certificado_notas", nombre: "Certificado de calificaciones", que: "Materias aprobadas hasta hoy con nota y créditos. No hace falta diploma: el estudiante no terminó allá." },
+    { tipo: "plan_estudios", nombre: "Contenidos programáticos", que: "Qué se enseñó en cada materia aprobada. Casi siempre la otra universidad los entrega en un solo PDF." },
+    { tipo: "acta_grado", nombre: "Certificado de buena conducta o paz y salvo", que: "Opcional. Algunos reglamentos lo piden para admitir por traslado." },
+  ],
   programa: [
     { tipo: "diploma", nombre: "Diploma o título", que: "Prueba que terminó el programa. PDF o foto legible." },
     { tipo: "certificado_notas", nombre: "Certificado de calificaciones", que: "Lista de materias o competencias aprobadas con su nota y horas. Es el documento más importante." },
@@ -33,7 +38,7 @@ export default async function DetalleSolicitud({ params }: { params: Promise<{ i
 
   return (
     <>
-      <Encabezado titulo={s.aspirante} sub={`${s.programa_origen} en ${s.institucion_origen} → ${s.programa_destino}. ${s.tipo === "programa" ? "Homologación de programa completo." : "Homologación de asignatura."}`} volver={{ href: "/solicitudes", texto: "Solicitudes" }} accion={accion} />
+      <Encabezado titulo={s.aspirante} sub={`${s.programa_origen} en ${s.institucion_origen} → ${s.programa_destino}. ${s.tipo === "programa" ? "Homologación de programa completo." : s.tipo === "transferencia" ? "Traslado desde otra universidad, sin título." : "Homologación de asignatura."}`} volver={{ href: "/solicitudes", texto: "Solicitudes" }} accion={accion} />
       <Pasos pasos={["Datos", "Documentos", "Análisis", "Decisión", "Acta"]} actual={paso} />
 
       {s.estado === "analizando" && <div className="mb-6"><Ayuda><strong>La IA está leyendo los documentos.</strong> Extrae materias, notas y contenidos, y los compara con cada syllabus del plan. Suele tardar entre 5 y 15 minutos para un programa completo. Te avisamos por correo cuando termine.</Ayuda></div>}

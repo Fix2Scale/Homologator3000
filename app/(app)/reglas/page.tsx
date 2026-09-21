@@ -1,5 +1,7 @@
+"use client";
 import { Encabezado, Hoja, Boton, Ayuda } from "@/components/ui";
-import { reglasDemo, programaDemo, asignaturasDemo } from "@/lib/demo";
+import { reglasDemo, asignaturasDemo } from "@/lib/demo";
+import { usePrograma } from "@/lib/programas-store";
 import Link from "next/link";
 
 const input = "w-full rounded-lg border border-[var(--regla)] bg-[var(--hoja)] px-4 py-3 text-[15px] mono";
@@ -8,17 +10,19 @@ function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string
 }
 
 export default function Reglas() {
+  const { activo } = usePrograma();
   const r = reglasDemo;
   const excluidas = asignaturasDemo.filter((a) => r.asignaturas_excluidas.includes(a.codigo));
   return (
     <>
-      <Encabezado titulo="Reglas de homologación" sub={`Lo que la universidad decide y la IA obedece. Aplican a ${programaDemo.nombre}; cada programa puede tener las suyas.`} accion={<Boton tam="lg">Guardar reglas</Boton>} />
+      <Encabezado titulo="Reglas de homologación" sub={`Lo que la universidad decide y la IA obedece. Aplican a ${activo.nombre}; cada programa puede tener las suyas.`} accion={<Boton tam="lg">Guardar reglas</Boton>} />
 
+      {!activo.conDatos && <div className="mb-6"><Ayuda><strong>{activo.nombre} usa las reglas generales de la universidad.</strong> Cambia cualquier valor y se guardará solo para este programa.</Ayuda></div>}
       <Hoja className="mb-6 bg-[var(--acta-2)] border-[var(--acta-2)]">
         <div className="text-xs uppercase tracking-wide text-[var(--acta)] mb-2">Con estas reglas, así se comporta el sistema</div>
         <p className="text-[15px] leading-relaxed">
           Si una materia cubre <strong>{r.umbral_automatico}% o más</strong> de lo que exige el syllabus, la IA propone homologarla. Entre <strong>{r.umbral_revision}% y {r.umbral_automatico}%</strong> te la marca para que decidas. Por debajo, propone rechazarla.
-          Solo mira asignaturas desde <strong>{r.semestre_minimo}º semestre</strong>, cuenta <strong>{r.horas_por_credito} horas por crédito</strong>, exige nota mínima <strong>{r.nota_minima}</strong>, y nunca homologa {excluidas.map((a) => a.nombre).join(", ")}.
+          Solo mira asignaturas desde <strong>{r.semestre_minimo}º semestre</strong>, cuenta <strong>{r.horas_por_credito} horas por crédito</strong>, exige nota mínima <strong>{r.nota_minima}</strong>, {activo.conDatos ? <> y nunca homologa {excluidas.map((a) => a.nombre).join(", ")}.</> : "."}
         </p>
       </Hoja>
 
@@ -44,7 +48,7 @@ export default function Reglas() {
         </Hoja>
         <Hoja className="space-y-5">
           <h2 className="text-lg font-semibold">Asignaturas que nunca se homologan</h2>
-          <ul className="text-sm space-y-1">{excluidas.map((a) => <li key={a.codigo} className="flex justify-between border-b border-[var(--regla)] py-2"><span>{a.nombre}</span><span className="mono text-[var(--tinta-3)]">{a.codigo}</span></li>)}</ul>
+          <ul className="text-sm space-y-1">{(activo.conDatos ? excluidas : []).map((a) => <li key={a.codigo} className="flex justify-between border-b border-[var(--regla)] py-2"><span>{a.nombre}</span><span className="mono text-[var(--tinta-3)]">{a.codigo}</span></li>)}</ul>
           <Boton variante="secundario">+ Agregar asignatura</Boton>
         </Hoja>
         <Hoja className="md:col-span-2 space-y-3">

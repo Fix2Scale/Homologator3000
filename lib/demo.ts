@@ -68,8 +68,8 @@ export const solicitudesDemo = [
     ],
   },
   {
-    id: "sol-003", tipo: "programa" as const, aspirante: "Aspirante nuevo", documento: "CC ****",
-    institucion_origen: "Universidad Distrital Francisco José de Caldas", programa_origen: "Tecnología en Química Industrial",
+    id: "sol-003", tipo: "transferencia" as const, aspirante: "Aspirante en traslado", documento: "CC ****",
+    institucion_origen: "Universidad Nacional de Colombia", programa_origen: "Ingeniería Química (5 semestres cursados, sin título)",
     programa_destino: "Ingeniería Química", estado: "documentos_cargados" as const, creada: "2026-09-20",
     documentos: [
       { tipo: "certificado_notas", nombre: "certificado_notas.pdf", estado: "pendiente" },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, FolderOpen, Grid3x3, SlidersHorizontal, LogOut, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { SelectorPrograma } from "@/components/selector-programa";
 
 const enlaces = [
   { href: "/", texto: "Inicio", icono: Home, exacto: true },
@@ -20,7 +21,7 @@ type Props = {
 export function BarraLateral({ tenant, usuario, modo }: Props) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
-  const activo = (e: (typeof enlaces)[number]) => (e.exacto ? ruta === e.href : ruta.startsWith(e.href) || (e.href === "/solicitudes" && ruta.startsWith("/homologacion")));
+  const activo = (e: (typeof enlaces)[number]) => (e.exacto ? ruta === e.href : ruta.startsWith(e.href) || (e.href === "/solicitudes" && ruta.startsWith("/homologacion")) || (e.href === "/plan" && ruta.startsWith("/programas")));
 
   const contenido = (
     <>
@@ -30,6 +31,7 @@ export function BarraLateral({ tenant, usuario, modo }: Props) {
           <div className="min-w-0"><div className="text-sm font-semibold leading-tight">{tenant.nombre}</div><div className="text-xs text-[var(--tinta-3)]">Homologaciones</div></div>
         </div>
       </div>
+      <SelectorPrograma />
       <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Principal">
         {enlaces.map((e) => (
           <Link key={e.href} href={e.href} onClick={() => setAbierto(false)}
