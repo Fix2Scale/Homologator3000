@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderOpen, GitCompare, Settings, LayoutDashboard, Database } from "lucide-react";
+import { BookOpen, FolderOpen, GitCompare, Settings, LayoutDashboard, Database, LogOut } from "lucide-react";
 
 const modulos = [
   { grupo: "Inicio", items: [{ href: "/", etiqueta: "Tablero", icono: LayoutDashboard }] },
@@ -14,7 +14,13 @@ const modulos = [
   ] },
 ];
 
-export function BarraLateral({ tenant }: { tenant: { nombre: string; branding: { color: string; nombreCorto: string } } }) {
+type Props = {
+  tenant: { nombre: string; branding: { color: string; nombreCorto: string } };
+  usuario: { correo: string; nombre: string; rol: string } | null;
+  modo: "demo" | "supabase";
+};
+
+export function BarraLateral({ tenant, usuario, modo }: Props) {
   const ruta = usePathname();
   return (
     <aside className="w-64 shrink-0 border-r bg-[var(--superficie)] border-[var(--borde)] flex flex-col">
@@ -45,8 +51,14 @@ export function BarraLateral({ tenant }: { tenant: { nombre: string; branding: {
           </div>
         ))}
       </nav>
-      <div className="px-5 py-4 border-t border-[var(--borde)] text-xs text-[var(--texto-suave)]">
-        Homologator 3000 · v0.1 · modo demo
+      <div className="px-5 py-4 border-t border-[var(--borde)] text-xs text-[var(--texto-suave)] space-y-2">
+        {usuario ? (
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0"><div className="truncate text-[var(--texto)]">{usuario.nombre}</div><div className="truncate capitalize">{usuario.rol}</div></div>
+            <form action="/auth/salir" method="post"><button className="p-1.5 rounded hover:bg-[var(--fondo)]" title="Cerrar sesión"><LogOut size={14} /></button></form>
+          </div>
+        ) : null}
+        <div>Homologator 3000 · v0.1{modo === "demo" ? " · modo demo" : ""}</div>
       </div>
     </aside>
   );
