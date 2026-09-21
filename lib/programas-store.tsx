@@ -91,5 +91,6 @@ export function nombreDesdeTitulo(titulo: string) {
   let r = t;
   for (const [re, rep] of reglas) if (re.test(r)) { r = r.replace(re, rep); break; }
   r = r.replace(/quimic/g, "químic").replace(/mecanic/g, "mecánic").replace(/petroleos/g, "petróleos").replace(/economic/g, "económic").replace(/electronic/g, "electrónic").replace(/logistic/g, "logístic");
+  if (r.startsWith("ingeniería ")) r = r.replace(/(\p{L}+)ico\b/gu, "$1ica"); // ingeniero mecánico → ingeniería mecánica
   return r.replace(/(^|\s)(\p{L})/gu, (m, sp, ch) => sp + ch.toUpperCase()).replace(/ De | En | Y | Del | La | Los | Las /g, (m) => m.toLowerCase());
 }

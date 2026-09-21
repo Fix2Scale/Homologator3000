@@ -1,6 +1,7 @@
 "use client";
 import { Encabezado, Hoja, Boton, Pasos, Ayuda } from "@/components/ui";
 import { usePrograma } from "@/lib/programas-store";
+import { useState } from "react";
 
 const input = "w-full rounded-lg border border-[var(--regla)] bg-[var(--hoja)] px-4 py-3 text-[15px] focus:border-[var(--acta)]";
 function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string; children: React.ReactNode }) {
@@ -9,6 +10,7 @@ function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string
 
 export default function NuevaSolicitud() {
   const { programas, activo } = usePrograma();
+  const [tipo, setTipo] = useState("transferencia");
   return (
     <>
       <Encabezado titulo="Nueva homologación" sub="Tres datos y listo. Los documentos se suben en el siguiente paso." volver={{ href: "/solicitudes", texto: "Solicitudes" }} />
@@ -17,9 +19,9 @@ export default function NuevaSolicitud() {
         <Hoja className="md:col-span-2 space-y-5">
           <Campo etiqueta="¿Qué quiere homologar el aspirante?">
             <div className="grid sm:grid-cols-3 gap-3">
-              {[["transferencia", "Se traslada de otra universidad", "Venía cursando la misma carrera u otra parecida y no terminó. Trae notas y contenidos, no diploma. Es el caso más frecuente."], ["programa", "Ya tiene un título", "Terminó un programa en otra institución, por ejemplo una tecnología, y quiere que se le reconozca lo posible."], ["asignatura", "Una o pocas asignaturas", "Cursó materias sueltas, por ejemplo en un intercambio o un curso."]].map(([v, t, d], i) => (
-                <label key={v} className={`border rounded-xl p-4 cursor-pointer hover:border-[var(--acta)] ${i === 0 ? "border-[var(--acta)] bg-[var(--acta-2)]" : "border-[var(--regla)]"}`}>
-                  <input type="radio" name="tipo" value={v} defaultChecked={i === 0} className="sr-only" /><div className="font-medium">{t}</div><div className="text-sm text-[var(--tinta-2)] mt-1">{d}</div>
+              {[["transferencia", "Se traslada de otra universidad", "Venía cursando la misma carrera u otra parecida y no terminó. Trae notas y contenidos, no diploma. Es el caso más frecuente."], ["programa", "Ya tiene un título", "Terminó un programa en otra institución, por ejemplo una tecnología, y quiere que se le reconozca lo posible."], ["asignatura", "Una o pocas asignaturas", "Cursó materias sueltas, por ejemplo en un intercambio o un curso."]].map(([v, t, d]) => (
+                <label key={v} className={`border rounded-xl p-4 cursor-pointer hover:border-[var(--acta)] ${tipo === v ? "border-[var(--acta)] bg-[var(--acta-2)]" : "border-[var(--regla)]"}`}>
+                  <input type="radio" name="tipo" value={v} checked={tipo === v} onChange={() => setTipo(v)} className="sr-only" /><div className="font-medium">{t}</div><div className="text-sm text-[var(--tinta-2)] mt-1">{d}</div>
                 </label>
               ))}
             </div>

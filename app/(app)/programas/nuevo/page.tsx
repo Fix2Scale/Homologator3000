@@ -26,8 +26,9 @@ export default function NuevoPrograma() {
   const yaCreados = new Set(programas.map((p) => p.tituloSnies));
   const filtrada = useMemo(() => {
     if (!lista) return [];
-    const q = busqueda.trim().toLowerCase();
-    return lista.filter((p) => p.estado === "Activo" && (!q || p.nombre.toLowerCase().includes(q) || (p.nbc ?? "").toLowerCase().includes(q))).sort((a, b) => a.nombre.localeCompare(b.nombre));
+    const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const q = norm(busqueda.trim());
+    return lista.filter((p) => p.estado === "Activo" && (!q || norm(p.nombre).includes(q) || norm(nombreDesdeTitulo(p.nombre)).includes(q) || norm(p.nbc ?? "").includes(q))).sort((a, b) => a.nombre.localeCompare(b.nombre));
   }, [lista, busqueda]);
 
   const elegir = (p: ProgramaSnies) => {
