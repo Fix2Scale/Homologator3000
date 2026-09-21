@@ -50,7 +50,7 @@ export const asignaturasDemo: AsignaturaDemo[] = [
 
 export const solicitudesDemo = [
   {
-    id: "sol-001", tipo: "programa" as const, aspirante: "C. R. A. P.", documento: "CC ****4458",
+    id: "sol-001", tipo: "programa" as const, aspirante: "C. R. Alfonso", documento: "CC ****4458",
     institucion_origen: "SENA — Centro de Gestión Industrial (Regional Distrito Capital)", programa_origen: "Tecnología en Química Aplicada a la Industria",
     programa_destino: "Ingeniería Química", estado: "en_revision" as const, creada: "2026-09-15",
     documentos: [
@@ -90,13 +90,13 @@ export type EquivalenciaDemo = {
 export const equivalenciasDemo: EquivalenciaDemo[] = [
   { id: "eq-1", origen: [{ nombre: "Apoyar actividades que conduzcan a la implementación de los sistemas de gestión", horas: 160, creditos_equiv: "3 (160 h)", nota: "4.5 A" }],
     destino: [{ codigo: "3670", nombre: "Electiva Profesional I", creditos: 3, semestre: 5 }], cobertura: 88, veredicto_ia: "parcial", confianza: 0.78,
-    justificacion: "La competencia cubre sistemas de gestión (ISO 9001/14001) que el programa acepta como electiva profesional. No hay RA específicos que contrastar por ser electiva.", veredicto_humano: "homologa", nota_asignada: 3.5 },
+    justificacion: "La competencia cubre sistemas de gestión (ISO 9001/14001) que el programa acepta como electiva profesional. No hay RA específicos que contrastar por ser electiva." },
   { id: "eq-2", origen: [{ nombre: "Aplicar procesos mediados por microorganismos de acuerdo con protocolos establecidos", horas: 160, creditos_equiv: "3 (160 h)", nota: "4.5 A" }],
     destino: [{ codigo: "3644", nombre: "Microbiología Industrial", creditos: 3, semestre: 6 }], cobertura: 93, veredicto_ia: "homologa", confianza: 0.91,
     justificacion: "Los RA de la competencia (cultivo, control y escalado de procesos microbianos) cubren los 4 RA del syllabus. Intensidad horaria equivalente a 3,3 créditos.", veredicto_humano: "homologa", nota_asignada: 3.5 },
   { id: "eq-3", origen: [{ nombre: "Supervisar y controlar variables de procesos químicos", horas: 400, creditos_equiv: "8 (400 h)", nota: "4.5 A" }, { nombre: "Supervisar plantas de procesos químicos según las variables del proceso", horas: 200, creditos_equiv: "4 (200 h)", nota: "4.5 A" }],
     destino: [{ codigo: "3642", nombre: "Operaciones con Sólidos", creditos: 3, semestre: 6 }], cobertura: 76, veredicto_ia: "parcial", confianza: 0.7,
-    justificacion: "Cobertura de operaciones unitarias con sólidos (molienda, tamizado, mezclado) presente en los criterios de evaluación; no cubre diseño de equipos. Requiere criterio del director.", veredicto_humano: "homologa", nota_asignada: 3.5 },
+    justificacion: "Cobertura de operaciones unitarias con sólidos (molienda, tamizado, mezclado) presente en los criterios de evaluación; no cubre diseño de equipos. Requiere criterio del director." },
   { id: "eq-4", origen: [{ nombre: "Resultados de aprendizaje etapa práctica (etapa productiva)", horas: 880, creditos_equiv: "18 (880 h)", nota: "4.5 A" }],
     destino: [{ codigo: "3678", nombre: "Electiva Profesional III o Práctica Empresarial o Social", creditos: 3, semestre: 8 }], cobertura: 95, veredicto_ia: "homologa", confianza: 0.94,
     justificacion: "Regla del tenant: la etapa productiva se reconoce como práctica empresarial. 880 h superan ampliamente las 144 h de la asignatura.", veredicto_humano: "homologa", nota_asignada: 3.5 },
@@ -105,7 +105,7 @@ export const equivalenciasDemo: EquivalenciaDemo[] = [
     justificacion: "Las dos competencias combinadas (600 h) cubren balance, control de variables y operación de planta que constituyen los RA 1-3 del syllabus.", veredicto_humano: "homologa", nota_asignada: 3.5 },
   { id: "eq-6", origen: [{ nombre: "Supervisar plantas de procesos químicos según las variables del proceso", horas: 200, creditos_equiv: "4 (200 h)", nota: "4.5 A" }],
     destino: [{ codigo: "3673", nombre: "Electiva Profesional IV", creditos: 3, semestre: 9 }], cobertura: 82, veredicto_ia: "parcial", confianza: 0.72,
-    justificacion: "Horas remanentes de la competencia tras homologar Procesos Químicos. Aceptable como electiva profesional a criterio del programa.", veredicto_humano: "homologa", nota_asignada: 3.5 },
+    justificacion: "Horas remanentes de la competencia tras homologar Procesos Químicos. Aceptable como electiva profesional a criterio del programa." },
   { id: "eq-7", origen: [{ nombre: "Analizar muestras según procedimientos implementados por el laboratorio", horas: 560, creditos_equiv: "12 (560 h)", nota: "4.5 A" }],
     destino: [{ codigo: "316", nombre: "Química I", creditos: 4, semestre: 1 }], cobertura: 64, veredicto_ia: "no_homologa", confianza: 0.83,
     justificacion: "Excluida por regla del tenant (semestre mínimo 6). Además el syllabus exige fundamentos teóricos (estructura atómica, enlace) que la competencia no evalúa.", veredicto_humano: "no_homologa" },

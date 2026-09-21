@@ -1,0 +1,41 @@
+import { Encabezado, Hoja, Boton, Pasos, Ayuda } from "@/components/ui";
+import { programaDemo } from "@/lib/demo";
+
+const input = "w-full rounded-lg border border-[var(--regla)] bg-[var(--hoja)] px-4 py-3 text-[15px] focus:border-[var(--acta)]";
+function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string; children: React.ReactNode }) {
+  return <label className="block"><span className="block text-sm font-medium mb-1">{etiqueta}</span>{ayuda && <span className="block text-sm text-[var(--tinta-2)] mb-2">{ayuda}</span>}{children}</label>;
+}
+
+export default function NuevaSolicitud() {
+  return (
+    <>
+      <Encabezado titulo="Nueva homologación" sub="Tres datos y listo. Los documentos se suben en el siguiente paso." volver={{ href: "/solicitudes", texto: "Solicitudes" }} />
+      <Pasos pasos={["Datos", "Documentos", "Análisis", "Decisión", "Acta"]} actual={0} />
+      <div className="grid md:grid-cols-3 gap-6">
+        <Hoja className="md:col-span-2 space-y-5">
+          <Campo etiqueta="¿Qué quiere homologar el aspirante?">
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[["programa", "Un programa completo", "Trae un título de otra institución y quiere que se le reconozcan todas las asignaturas posibles."], ["asignatura", "Una o pocas asignaturas", "Cursó materias sueltas, por ejemplo en un intercambio."]].map(([v, t, d], i) => (
+                <label key={v} className={`border rounded-xl p-4 cursor-pointer hover:border-[var(--acta)] ${i === 0 ? "border-[var(--acta)] bg-[var(--acta-2)]" : "border-[var(--regla)]"}`}>
+                  <input type="radio" name="tipo" value={v} defaultChecked={i === 0} className="sr-only" /><div className="font-medium">{t}</div><div className="text-sm text-[var(--tinta-2)] mt-1">{d}</div>
+                </label>
+              ))}
+            </div>
+          </Campo>
+          <Campo etiqueta="Nombre del aspirante"><input className={input} placeholder="Como aparece en el documento de identidad" /></Campo>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Campo etiqueta="Tipo de documento"><select className={input} defaultValue="CC"><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="TI">Tarjeta de identidad</option></select></Campo>
+            <Campo etiqueta="Número"><input className={`${input} mono`} placeholder="1.033.754.458" /></Campo>
+          </div>
+          <Campo etiqueta="Institución de origen" ayuda="Empieza a escribir y elige de la lista oficial del Ministerio (SNIES). Si es extranjera o no aparece, escríbela completa."><input className={input} placeholder="SENA, Universidad Nacional, Universidad de Buenos Aires…" /></Campo>
+          <Campo etiqueta="Programa al que aspira"><select className={input} defaultValue="IQ"><option value="IQ">{programaDemo.nombre} · plan {programaDemo.plan.version}</option></select></Campo>
+          <div className="pt-2 flex gap-3"><Boton tam="lg" href="/solicitudes/sol-003">Continuar a documentos →</Boton><Boton variante="fantasma" href="/solicitudes">Cancelar</Boton></div>
+        </Hoja>
+        <div className="space-y-4">
+          <Ayuda>El número de documento solo se usa para el acta. No se comparte con la IA ni con otras universidades.</Ayuda>
+          <Ayuda>Si el aspirante viene de una institución que ya hemos analizado antes, el sistema reutiliza lo aprendido y el análisis tarda minutos.</Ayuda>
+        </div>
+      </div>
+    </>
+  );
+}

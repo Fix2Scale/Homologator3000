@@ -1,41 +1,73 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Titulo, Tarjeta, Estado, Boton } from "@/components/ui";
+import { Encabezado, Hoja, Boton, Pasos, Ayuda, Estado } from "@/components/ui";
 import { solicitudesDemo } from "@/lib/demo";
-import { FileText, Play, ArrowRight } from "lucide-react";
+import { FileText, Sparkles, ArrowRight, CheckCircle2, Circle, Upload } from "lucide-react";
 
-const nombresTipo: Record<string, string> = { diploma: "Diploma", acta_grado: "Acta de grado", certificado_notas: "Certificado de calificaciones", contenido_programatico: "Contenido programático", plan_estudios: "Plan de estudios / diseño curricular", otro: "Otro" };
+const requisitos: Record<"programa" | "asignatura", { tipo: string; nombre: string; que: string }[]> = {
+  programa: [
+    { tipo: "diploma", nombre: "Diploma o título", que: "Prueba que terminó el programa. PDF o foto legible." },
+    { tipo: "certificado_notas", nombre: "Certificado de calificaciones", que: "Lista de materias o competencias aprobadas con su nota y horas. Es el documento más importante." },
+    { tipo: "plan_estudios", nombre: "Contenidos programáticos", que: "Qué se enseñó en cada materia. Puede ser un solo PDF del programa o varios archivos." },
+    { tipo: "acta_grado", nombre: "Acta de grado", que: "Opcional si el diploma ya tiene fecha y número de registro." },
+  ],
+  asignatura: [
+    { tipo: "contenido_programatico", nombre: "Contenido de la asignatura", que: "Temario, objetivos y bibliografía de la materia cursada." },
+    { tipo: "certificado_notas", nombre: "Certificado de la nota", que: "Si ya terminó la materia. Sin nota se puede analizar pero no registrar." },
+  ],
+};
+const pasoDe: Record<string, number> = { borrador: 1, documentos_cargados: 1, analizando: 2, en_revision: 3, aprobada: 4, cerrada: 4 };
 
 export default async function DetalleSolicitud({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = solicitudesDemo.find((x) => x.id === id);
   if (!s) notFound();
+  const req = requisitos[s.tipo];
+  const cargados = new Set(s.documentos.map((d) => d.tipo));
+  const obligatoriosFaltantes = req.filter((r) => r.tipo !== "acta_grado" && !cargados.has(r.tipo));
+  const listos = s.documentos.every((d) => d.estado === "extraido");
+  const paso = pasoDe[s.estado] ?? 1;
+
+  const accion = s.estado === "en_revision" ? <Boton tam="lg" href={`/homologacion/${s.id}`}>Decidir propuestas <ArrowRight size={18} /></Boton>
+    : s.estado === "analizando" ? <Boton tam="lg" disabled><Sparkles size={18} /> Analizando…</Boton>
+    : <Boton tam="lg" disabled={obligatoriosFaltantes.length > 0 || !listos}><Sparkles size={18} /> Analizar con IA</Boton>;
+
   return (
     <>
-      <Titulo sub={<>{s.institucion_origen} · {s.programa_origen} <ArrowRight className="inline" size={14} /> {s.programa_destino}</>}
-        accion={<div className="flex gap-2"><Boton variante="secundario"><Play size={16} /> Analizar con IA</Boton><Link href={`/homologacion/${s.id}`}><Boton>Ver homologación</Boton></Link></div>}>
-        {s.aspirante} <span className="text-base font-normal text-[var(--texto-suave)] ml-2">{s.documento}</span>
-      </Titulo>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Tarjeta className="lg:col-span-2">
-          <div className="px-5 py-4 border-b border-[var(--borde)] font-medium">Documentos ({s.documentos.length})</div>
+      <Encabezado titulo={s.aspirante} sub={`${s.programa_origen} en ${s.institucion_origen} → ${s.programa_destino}. ${s.tipo === "programa" ? "Homologación de programa completo." : "Homologación de asignatura."}`} volver={{ href: "/solicitudes", texto: "Solicitudes" }} accion={accion} />
+      <Pasos pasos={["Datos", "Documentos", "Análisis", "Decisión", "Acta"]} actual={paso} />
+
+      {s.estado === "analizando" && <div className="mb-6"><Ayuda><strong>La IA está leyendo los documentos.</strong> Extrae materias, notas y contenidos, y los compara con cada syllabus del plan. Suele tardar entre 5 y 15 minutos para un programa completo. Te avisamos por correo cuando termine.</Ayuda></div>}
+      {obligatoriosFaltantes.length > 0 && <div className="mb-6"><Ayuda><strong>Falta {obligatoriosFaltantes.length === 1 ? "un documento" : `${obligatoriosFaltantes.length} documentos`} para poder analizar:</strong> {obligatoriosFaltantes.map((r) => r.nombre).join(", ")}.</Ayuda></div>}
+
+      <div className="grid md:grid-cols-3 gap-6">
+        <Hoja relleno={false} className="md:col-span-2">
+          <div className="px-6 py-4 border-b border-[var(--regla)]"><h2 className="text-lg font-semibold">Documentos del aspirante</h2><p className="text-sm text-[var(--tinta-2)]">Marca lo que ya está y lo que falta. Sube lo que falte y el botón de analizar se activa solo.</p></div>
           <ul>
-            {s.documentos.map((d) => (
-              <li key={d.nombre} className="flex items-center gap-3 px-5 py-3 border-t border-[var(--borde)] first:border-t-0 text-sm">
-                <FileText size={18} className="text-[var(--texto-suave)]" />
-                <div className="flex-1 min-w-0"><div className="truncate">{d.nombre}</div><div className="text-xs text-[var(--texto-suave)]">{nombresTipo[d.tipo]}</div></div>
-                <Estado e={d.estado} />
-              </li>
-            ))}
+            {req.map((r) => {
+              const doc = s.documentos.find((d) => d.tipo === r.tipo);
+              return (
+                <li key={r.tipo} className="flex items-start gap-4 px-6 py-4 border-t border-[var(--regla)]">
+                  {doc ? <CheckCircle2 className="text-[var(--sello-ok)] shrink-0 mt-0.5" size={22} /> : <Circle className="text-[var(--tinta-3)] shrink-0 mt-0.5" size={22} />}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium">{r.nombre}{r.tipo === "acta_grado" && <span className="text-[var(--tinta-3)] font-normal text-sm"> · opcional</span>}</div>
+                    <div className="text-sm text-[var(--tinta-2)]">{r.que}</div>
+                    {doc && <div className="mt-2 inline-flex items-center gap-2 text-sm bg-[var(--hoja-2)] rounded-md px-2.5 py-1"><FileText size={14} /><span className="truncate max-w-[260px]">{doc.nombre}</span><Estado e={doc.estado} /></div>}
+                  </div>
+                  {!doc && <Boton variante="secundario"><Upload size={16} /> Subir</Boton>}
+                </li>
+              );
+            })}
           </ul>
-          <div className="px-5 py-4 border-t border-dashed border-[var(--borde)] text-sm text-[var(--texto-suave)]">Arrastra aquí PDF, DOCX o imágenes. Los escaneados pasan por OCR.</div>
-        </Tarjeta>
-        <Tarjeta className="p-5 text-sm space-y-3">
-          <div><div className="text-xs text-[var(--texto-suave)]">Estado</div><Estado e={s.estado} /></div>
-          <div><div className="text-xs text-[var(--texto-suave)]">Tipo de homologación</div><div className="capitalize">{s.tipo}</div></div>
-          <div><div className="text-xs text-[var(--texto-suave)]">Institución de origen (SNIES)</div><div>{s.institucion_origen}</div></div>
-          <div><div className="text-xs text-[var(--texto-suave)]">Creada</div><div>{s.creada}</div></div>
-        </Tarjeta>
+          <div className="m-6 mt-2 border-2 border-dashed border-[var(--regla)] rounded-xl py-8 text-center text-sm text-[var(--tinta-2)]">O arrastra aquí todos los archivos a la vez. El sistema reconoce qué es cada uno.</div>
+        </Hoja>
+        <div className="space-y-4">
+          <Hoja className="text-sm space-y-3">
+            <div><div className="text-[var(--tinta-3)] text-xs uppercase tracking-wide">Estado</div><div className="mt-1"><Estado e={s.estado} /></div></div>
+            <div><div className="text-[var(--tinta-3)] text-xs uppercase tracking-wide">Documento de identidad</div><div className="mono mt-1">{s.documento}</div></div>
+            <div><div className="text-[var(--tinta-3)] text-xs uppercase tracking-wide">Creada</div><div className="mono mt-1">{s.creada}</div></div>
+          </Hoja>
+          <Ayuda>Acepta PDF, Word y fotos. Si el documento está escaneado, la IA lo lee igual.</Ayuda>
+        </div>
       </div>
     </>
   );

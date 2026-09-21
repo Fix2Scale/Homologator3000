@@ -1,53 +1,58 @@
+import { Encabezado, Hoja, Boton, Estado } from "@/components/ui";
+import { MapaPlan } from "@/components/mapa-plan";
+import { solicitudesDemo, asignaturasDemo, equivalenciasDemo, resumenDemo, programaDemo } from "@/lib/demo";
+import { Plus, ArrowRight, Upload } from "lucide-react";
 import Link from "next/link";
-import { Titulo, Tarjeta, Metrica, Estado } from "@/components/ui";
-import { solicitudesDemo, asignaturasDemo, resumenDemo, programaDemo } from "@/lib/demo";
 
-export default function Tablero() {
+const siguientePaso: Record<string, { texto: string; href: (id: string) => string }> = {
+  borrador: { texto: "Subir documentos", href: (id) => `/solicitudes/${id}` },
+  documentos_cargados: { texto: "Analizar con IA", href: (id) => `/solicitudes/${id}` },
+  analizando: { texto: "Ver avance", href: (id) => `/solicitudes/${id}` },
+  en_revision: { texto: "Decidir propuestas", href: (id) => `/homologacion/${id}` },
+  aprobada: { texto: "Descargar acta", href: (id) => `/homologacion/${id}` },
+};
+
+export default function Inicio() {
+  const pendientes = solicitudesDemo.filter((s) => !["aprobada", "cerrada", "rechazada"].includes(s.estado));
+  const porDecidir = equivalenciasDemo.filter((e) => !e.veredicto_humano).length;
   const conSyllabus = asignaturasDemo.filter((a) => a.syllabus === "cargado").length;
   return (
     <>
-      <Titulo sub="Estado general del programa piloto y del flujo de homologaciones.">Tablero</Titulo>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <Metrica etiqueta="Solicitudes activas" valor={solicitudesDemo.length} detalle="2 esperan revisión humana" />
-        <Metrica etiqueta="Syllabus indexados" valor={`${conSyllabus}/${asignaturasDemo.length}`} detalle={`Plan ${programaDemo.plan.version} · ${programaDemo.nombre}`} />
-        <Metrica etiqueta="Créditos homologados" valor={resumenDemo.creditos_homologados} detalle={`de ${resumenDemo.creditos_programa} (${resumenDemo.porcentaje}%) en el caso piloto`} />
-        <Metrica etiqueta="Horas docente ahorradas" valor={`${resumenDemo.horas_docente_estimadas_manual - resumenDemo.horas_docente_estimadas_asistido} h`} detalle="por homologación de programa (estimado)" />
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Tarjeta className="lg:col-span-2">
-          <div className="px-5 py-4 border-b border-[var(--borde)] flex justify-between items-center">
-            <h2 className="font-medium">Solicitudes recientes</h2>
-            <Link href="/solicitudes" className="text-sm text-[var(--marca)]">Ver todas</Link>
-          </div>
-          <table className="w-full text-sm">
-            <thead className="text-left text-xs text-[var(--texto-suave)]"><tr><th className="px-5 py-2">Aspirante</th><th className="py-2">Origen</th><th className="py-2">Tipo</th><th className="py-2">Estado</th></tr></thead>
-            <tbody>
-              {solicitudesDemo.map((s) => (
-                <tr key={s.id} className="border-t border-[var(--borde)]">
-                  <td className="px-5 py-3"><Link href={`/solicitudes/${s.id}`} className="font-medium hover:underline">{s.aspirante}</Link></td>
-                  <td className="py-3 text-[var(--texto-suave)]">{s.institucion_origen.split(" — ")[0]}</td>
-                  <td className="py-3 capitalize">{s.tipo}</td>
-                  <td className="py-3"><Estado e={s.estado} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Tarjeta>
-        <Tarjeta className="p-5">
-          <h2 className="font-medium mb-3">Cómo funciona</h2>
-          <ol className="space-y-3 text-sm">
-            {[
-              ["Catálogo", "La universidad carga sus syllabus una sola vez. El sistema los normaliza e indexa."],
-              ["Ingesta", "Llegan los documentos del aspirante en cualquier formato. La IA extrae y estructura."],
-              ["Homologación", "Se comparan resultados de aprendizaje y contenidos. La IA propone, el director decide y firma."],
-            ].map(([t, d], i) => (
-              <li key={t} className="flex gap-3">
-                <span className="h-6 w-6 shrink-0 rounded-full bg-[var(--marca-suave)] text-[var(--marca)] grid place-items-center text-xs font-semibold">{i + 1}</span>
-                <div><div className="font-medium">{t}</div><div className="text-[var(--texto-suave)]">{d}</div></div>
+      <Encabezado titulo="Hay trabajo esperando tu decisión." sub={`${pendientes.length} solicitudes en curso en ${programaDemo.nombre}. Cada una te dice cuál es el siguiente paso.`} accion={<Boton href="/solicitudes/nueva" tam="lg"><Plus size={18} /> Nueva homologación</Boton>} />
+
+      <Hoja relleno={false} className="mb-6">
+        <div className="px-6 py-4 border-b border-[var(--regla)] flex items-baseline justify-between"><h2 className="text-lg font-semibold">Solicitudes en curso</h2><Link href="/solicitudes" className="text-sm text-[var(--acta)]">Ver todas</Link></div>
+        <ul>
+          {pendientes.map((s) => {
+            const paso = siguientePaso[s.estado];
+            return (
+              <li key={s.id} className="flex flex-col sm:flex-row sm:items-center gap-3 px-6 py-4 border-t border-[var(--regla)] first:border-t-0">
+                <div className="flex-1 min-w-0">
+                  <div className="font-medium">{s.aspirante} <span className="text-[var(--tinta-3)] mono text-sm ml-1">{s.documento}</span></div>
+                  <div className="text-sm text-[var(--tinta-2)] truncate">{s.programa_origen} · {s.institucion_origen.split(" — ")[0]}</div>
+                </div>
+                <Estado e={s.estado} />
+                <Boton href={paso.href(s.id)} variante={s.estado === "en_revision" ? "primario" : "secundario"}>{paso.texto} <ArrowRight size={16} /></Boton>
               </li>
-            ))}
-          </ol>
-        </Tarjeta>
+            );
+          })}
+        </ul>
+      </Hoja>
+
+      <div className="grid md:grid-cols-3 gap-6">
+        <Hoja className="md:col-span-2">
+          <div className="flex items-baseline justify-between mb-4"><h2 className="text-lg font-semibold">Plan de {programaDemo.nombre}</h2><span className="text-sm text-[var(--tinta-2)]">{conSyllabus} de {asignaturasDemo.length} syllabus cargados</span></div>
+          <MapaPlan asignaturas={asignaturasDemo} colorDe={(a) => (a.syllabus === "cargado" ? "syllabus" : "sin_syllabus")} leyenda={["syllabus", "sin_syllabus"]} />
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Boton href="/plan" variante="secundario"><Upload size={16} /> Cargar syllabus</Boton>
+            <p className="text-sm text-[var(--tinta-2)] self-center">Sin syllabus la IA no puede comparar esa asignatura.</p>
+          </div>
+        </Hoja>
+        <Hoja className="aparece flex flex-col gap-5">
+          <div><div className="text-sm text-[var(--tinta-2)]">Propuestas por decidir</div><div className="display text-4xl font-semibold mt-1">{porDecidir}</div></div>
+          <div><div className="text-sm text-[var(--tinta-2)]">Créditos homologados este mes</div><div className="display text-4xl font-semibold mt-1">{resumenDemo.creditos_homologados}</div></div>
+          <div><div className="text-sm text-[var(--tinta-2)]">Tiempo por homologación</div><div className="display text-4xl font-semibold mt-1">~1 h <span className="text-base text-[var(--tinta-3)] font-normal line-through">4 h</span></div></div>
+        </Hoja>
       </div>
     </>
   );

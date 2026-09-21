@@ -1,31 +1,30 @@
-import Link from "next/link";
-import { Titulo, Tarjeta, Estado, Boton } from "@/components/ui";
+import { Encabezado, Hoja, Boton, Estado, Vacio } from "@/components/ui";
 import { solicitudesDemo } from "@/lib/demo";
-import { Plus } from "lucide-react";
+import { Plus, ArrowRight } from "lucide-react";
 
 export default function Solicitudes() {
   return (
     <>
-      <Titulo sub="Documentos del aspirante en cualquier formato. El sistema los extrae, normaliza y vincula a la institución de origen en el SNIES."
-        accion={<Boton><Plus size={16} /> Nueva solicitud</Boton>}>Solicitudes</Titulo>
-      <Tarjeta>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-[var(--texto-suave)]"><tr><th className="px-5 py-3">Aspirante</th><th>Institución de origen</th><th>Programa destino</th><th>Tipo</th><th>Documentos</th><th>Estado</th><th>Creada</th></tr></thead>
-          <tbody>
+      <Encabezado titulo="Solicitudes" sub="Cada solicitud es un aspirante que pide reconocer estudios previos. Ábrela para subir documentos, analizar y decidir." accion={<Boton href="/solicitudes/nueva" tam="lg"><Plus size={18} /> Nueva homologación</Boton>} />
+      <Hoja relleno={false}>
+        {solicitudesDemo.length === 0 ? <Vacio titulo="Todavía no hay solicitudes" texto="Crea la primera con el botón de arriba. Solo necesitas el nombre del aspirante y el programa al que aspira." /> : (
+          <ul>
             {solicitudesDemo.map((s) => (
-              <tr key={s.id} className="border-t border-[var(--borde)] hover:bg-[var(--fondo)]">
-                <td className="px-5 py-3"><Link href={`/solicitudes/${s.id}`} className="font-medium hover:underline">{s.aspirante}</Link><div className="text-xs text-[var(--texto-suave)]">{s.documento}</div></td>
-                <td className="py-3 max-w-xs"><div className="truncate">{s.institucion_origen}</div><div className="text-xs text-[var(--texto-suave)] truncate">{s.programa_origen}</div></td>
-                <td className="py-3">{s.programa_destino}</td>
-                <td className="py-3 capitalize">{s.tipo}</td>
-                <td className="py-3 tabular-nums">{s.documentos.length}</td>
-                <td className="py-3"><Estado e={s.estado} /></td>
-                <td className="py-3 pr-5 text-[var(--texto-suave)] tabular-nums">{s.creada}</td>
-              </tr>
+              <li key={s.id}>
+                <a href={`/solicitudes/${s.id}`} className="flex flex-col sm:flex-row sm:items-center gap-3 px-6 py-4 border-t border-[var(--regla)] first:border-t-0 hover:bg-[var(--hoja-2)]">
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium">{s.aspirante} <span className="text-[var(--tinta-3)] mono text-sm ml-1">{s.documento}</span></div>
+                    <div className="text-sm text-[var(--tinta-2)]">{s.tipo === "programa" ? "Programa completo" : "Una asignatura"} · {s.programa_origen} · {s.institucion_origen.split(" — ")[0]}</div>
+                  </div>
+                  <div className="text-xs text-[var(--tinta-3)] mono">{s.creada}</div>
+                  <Estado e={s.estado} />
+                  <ArrowRight size={18} className="text-[var(--tinta-3)] hidden sm:block" />
+                </a>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </Tarjeta>
+          </ul>
+        )}
+      </Hoja>
     </>
   );
 }
