@@ -9,7 +9,7 @@ export default function Tablero() {
       <Titulo sub="Estado general del programa piloto y del flujo de homologaciones.">Tablero</Titulo>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <Metrica etiqueta="Solicitudes activas" valor={solicitudesDemo.length} detalle="2 esperan revisión humana" />
-        <Metrica etiqueta="Syllabi indexados" valor={`${conSyllabus}/${asignaturasDemo.length}`} detalle={`Plan ${programaDemo.plan.version} · ${programaDemo.nombre}`} />
+        <Metrica etiqueta="Syllabus indexados" valor={`${conSyllabus}/${asignaturasDemo.length}`} detalle={`Plan ${programaDemo.plan.version} · ${programaDemo.nombre}`} />
         <Metrica etiqueta="Créditos homologados" valor={resumenDemo.creditos_homologados} detalle={`de ${resumenDemo.creditos_programa} (${resumenDemo.porcentaje}%) en el caso piloto`} />
         <Metrica etiqueta="Horas docente ahorradas" valor={`${resumenDemo.horas_docente_estimadas_manual - resumenDemo.horas_docente_estimadas_asistido} h`} detalle="por homologación de programa (estimado)" />
       </div>
@@ -37,7 +37,7 @@ export default function Tablero() {
           <h2 className="font-medium mb-3">Cómo funciona</h2>
           <ol className="space-y-3 text-sm">
             {[
-              ["Catálogo", "La universidad carga sus syllabi una sola vez. El sistema los normaliza e indexa."],
+              ["Catálogo", "La universidad carga sus syllabus una sola vez. El sistema los normaliza e indexa."],
               ["Ingesta", "Llegan los documentos del aspirante en cualquier formato. La IA extrae y estructura."],
               ["Homologación", "Se comparan resultados de aprendizaje y contenidos. La IA propone, el director decide y firma."],
             ].map(([t, d], i) => (

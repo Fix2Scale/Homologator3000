@@ -8,13 +8,13 @@ export default function Catalogo() {
   return (
     <>
       <Titulo sub={`${programaDemo.nombre} · SNIES ${programaDemo.snies.codigo_institucion} · ${programaDemo.snies.creditos} créditos · ${programaDemo.snies.periodos} semestres · Plan ${programaDemo.plan.version}`}
-        accion={<Boton><Upload size={16} /> Cargar syllabi</Boton>}>
+        accion={<Boton><Upload size={16} /> Cargar syllabus</Boton>}>
         Catálogo del programa
       </Titulo>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-sm">
         <Tarjeta className="p-4"><div className="text-[var(--texto-suave)]">Asignaturas</div><div className="text-xl font-semibold">{asignaturasDemo.length}</div></Tarjeta>
         <Tarjeta className="p-4"><div className="text-[var(--texto-suave)]">Créditos en plan</div><div className="text-xl font-semibold">{total} <span className="text-sm text-[var(--texto-suave)]">/ {programaDemo.snies.creditos} SNIES</span></div></Tarjeta>
-        <Tarjeta className="p-4"><div className="text-[var(--texto-suave)]">Syllabi cargados</div><div className="text-xl font-semibold">{asignaturasDemo.filter((a) => a.syllabus === "cargado").length}</div></Tarjeta>
+        <Tarjeta className="p-4"><div className="text-[var(--texto-suave)]">Syllabus cargados</div><div className="text-xl font-semibold">{asignaturasDemo.filter((a) => a.syllabus === "cargado").length}</div></Tarjeta>
       </div>
       <div className="space-y-4">
         {porSemestre.map(([sem, lista]) => (

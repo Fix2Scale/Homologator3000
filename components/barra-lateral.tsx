@@ -5,7 +5,7 @@ import { BookOpen, FolderOpen, GitCompare, Settings, LayoutDashboard, Database, 
 
 const modulos = [
   { grupo: "Inicio", items: [{ href: "/", etiqueta: "Tablero", icono: LayoutDashboard }] },
-  { grupo: "Módulo 1 · Catálogo", items: [{ href: "/catalogo", etiqueta: "Programas y syllabi", icono: BookOpen }] },
+  { grupo: "Módulo 1 · Catálogo", items: [{ href: "/catalogo", etiqueta: "Programas y syllabus", icono: BookOpen }] },
   { grupo: "Módulo 2 · Ingesta", items: [{ href: "/solicitudes", etiqueta: "Solicitudes", icono: FolderOpen }] },
   { grupo: "Módulo 3 · Homologación", items: [{ href: "/homologacion", etiqueta: "Revisión y actas", icono: GitCompare }] },
   { grupo: "Administración", items: [

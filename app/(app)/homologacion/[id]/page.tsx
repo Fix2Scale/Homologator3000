@@ -52,7 +52,7 @@ export default async function Homologacion({ params }: { params: Promise<{ id: s
               </details>
             ))}
           </Tarjeta>
-          <p className="text-xs text-[var(--texto-suave)] mt-4">Observaciones del acta: se revisaron los resultados de aprendizaje de cada competencia contra los syllabi; se consideran asignaturas desde {reglasDemo.semestre_minimo}.º semestre; equivalencia de calificación {reglasDemo.escala_notas.SENA["A (Aprobado)"]} según regla del programa.</p>
+          <p className="text-xs text-[var(--texto-suave)] mt-4">Observaciones del acta: se revisaron los resultados de aprendizaje de cada competencia contra los syllabus; se consideran asignaturas desde {reglasDemo.semestre_minimo}.º semestre; equivalencia de calificación {reglasDemo.escala_notas.SENA["A (Aprobado)"]} según regla del programa.</p>
         </>
       )}
     </>

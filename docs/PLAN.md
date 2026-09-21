@@ -15,7 +15,7 @@ Hito inmediato: revisión de estructura con Felipe el lunes 21 sep 4 p. m. Entre
 | | Escenario A: asignatura suelta | Escenario B: programa completo |
 |---|---|---|
 | Entrada externa | Contenido programático (docx libre) + certificado de nota | Diploma, acta, certificado de competencias con horas, diseño curricular (PDF SENA ~150 pág.) |
-| Entrada FUA | 1 syllabus candidato (docx con RA, CE, saberes, créditos, horas) | Los 64 syllabi del plan (misma plantilla) |
+| Entrada FUA | 1 syllabus candidato (docx con RA, CE, saberes, créditos, horas) | Los 64 syllabus del plan (misma plantilla) |
 | Salida | Fila asignatura externa ↔ asignatura FUA, créditos, nota | Formato FO-GAP-01 (Excel) + observaciones + totales |
 | Cierre | Registro en Escolaris | Registro en Escolaris |
 
@@ -47,7 +47,7 @@ equivalencia (unidad_externa ↔ asignatura destino, cobertura %, veredicto IA, 
 - Soportar n:m desde el día 1: la equivalencia agrupa varias unidades externas contra una o varias asignaturas destino.
 
 ## 4. Flujo de trabajo (los 3 módulos de Felipe)
-1. **Módulo Catálogo** (lo que ya tiene la universidad): carga masiva de syllabi, extracción a esquema canónico, embeddings por RA y saber, versionado de plan de estudios. Configuración de reglas del tenant (formulario → se compila a prompt + parámetros).
+1. **Módulo Catálogo** (lo que ya tiene la universidad): carga masiva de syllabus, extracción a esquema canónico, embeddings por RA y saber, versionado de plan de estudios. Configuración de reglas del tenant (formulario → se compila a prompt + parámetros).
 2. **Módulo Ingesta del aspirante**: subida de documentos no estructurados, OCR/visión, extracción canónica, vinculación a IES/programa SNIES, detección de duplicados contra `equivalencia`.
 3. **Módulo Homologación**: retrieval (pgvector) + juez LLM por par → cobertura %, veredicto, evidencia citada. Reglas → semáforo (propuesto, a validar con FUA): ≥ 90 % homologación automática sugerida; 70–90 % revisión humana; < 70 % rechazo. Revisión lado a lado, firma, exportación FO-GAP-01 / PDF / Escolaris. Cada decisión humana se guarda en `equivalencia` y calibra al juez.
 
@@ -58,7 +58,7 @@ Monolito modular: un solo repo, un solo código, despliegues separados por módu
   - Límites a respetar: 1 miembro en el equipo Vercel, funciones de máx. 300 s, 100 GB de ancho de banda. Términos de Hobby = uso no comercial; al firmar con la FUA hay que pasar a Pro.
 - **Supabase Free**: Postgres + pgvector (embeddings) + Auth (multi-tenant con RLS) + Storage (documentos). Límites: 500 MB de base, 1 GB de storage, el proyecto se pausa tras 7 días sin uso (crear un ping semanal). Open source, autohospedable si algún día una universidad exige on-premise; eso es argumento de venta.
 - **IA**: Vercel AI SDK con AI Gateway. Extracción masiva con un modelo económico (Haiku), juez de equivalencias con Fable 5.1. Structured outputs con Zod. PDFs escaneados vía visión.
-- **Jobs largos** (64 syllabi, PDFs de 150 páginas): partir el trabajo en pasos de un documento o una asignatura por invocación (cola en tabla Postgres + Workflow/cron), nunca una sola función de más de 300 s.
+- **Jobs largos** (64 syllabus, PDFs de 150 páginas): partir el trabajo en pasos de un documento o una asignatura por invocación (cola en tabla Postgres + Workflow/cron), nunca una sola función de más de 300 s.
 - **Exportación**: exceljs (FO-GAP-01 idéntico), react-pdf para acta.
 - **SNIES**: job de sincronización semanal desde datos.gov.co a tablas `institucion` y `programa`.
 - Organización GitHub de Fix2Scale con felipe.jimenez@fix2scale.com como owner.
@@ -72,12 +72,12 @@ Por qué Supabase y no Neon+Clerk+Blob: una sola factura, RLS nativo para multi-
 - Extracción de los 3 tipos de documento reales; juez sobre el caso Anexo 1→2 y el caso SENA; comparar contra lo decidido por Nubia; generar el FO-GAP-01.
 - Métrica de demo para Néstor: coincidencia con la decisión humana y tiempo ahorrado.
 ### Fase 2 — MVP con FUA (3–4 semanas)
-- Módulo Catálogo completo (64 syllabi), reglas por programa, revisión lado a lado, exportaciones, auditoría, marca blanca básica.
+- Módulo Catálogo completo (64 syllabus), reglas por programa, revisión lado a lado, exportaciones, auditoría, marca blanca básica.
 ### Fase 3 — Producto
 - Multi-tenant comercial, caché de equivalencias entre IES, microcredenciales n:m, inteligencia de mercado, integración Escolaris, portal del aspirante.
 
 ## 7. Pendientes con Felipe / FUA
-1. Los 64 syllabi de Ingeniería Química (indispensable para Fase 1 completa).
+1. Los 64 syllabus de Ingeniería Química (indispensable para Fase 1 completa).
 2. Reglamento escrito de homologación: tope %, nota mínima, escala de equivalencia, asignaturas excluidas. Los umbrales 90/70 son provisionales.
 3. Escolaris: ¿API o carga por archivo? ¿Quién lo administra?
 4. 5–10 casos históricos resueltos como conjunto de referencia.
@@ -90,7 +90,7 @@ Por qué Supabase y no Neon+Clerk+Blob: una sola factura, RLS nativo para multi-
 homologator/
   app/                    rutas Next.js: (auth), (tenant)/catalogo, /solicitudes, /homologacion, /configuracion, /admin
   modules/
-    catalogo/             syllabi, planes, extracción canónica, embeddings
+    catalogo/             syllabus, planes, extracción canónica, embeddings
     ingesta/              documentos, OCR, normalización, vínculo SNIES
     homologacion/         retrieval, juez, reglas, revisión, equivalencias (caché)
     exportadores/         FO-GAP-01 xlsx, PDF, Escolaris
