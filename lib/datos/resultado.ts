@@ -77,7 +77,7 @@ export async function pdfResultado(r: Resultado, fecha = new Date()): Promise<Ui
     texto(String(l.semestre), columnas[3], 9); texto(l.nota != null ? String(l.nota).replace(".", ",") : "—", columnas[4], 9);
     texto(l.decision === "homologa" ? "Homologada" : "No homologada", columnas[5], 9, l.decision === "homologa" ? negrita : normal);
     y -= 12;
-    texto(cortar(`Por: ${l.origen}`, 440, 8), columnas[1], 8, normal, gris);
+    texto(cortar(`${l.decision === "homologa" ? "Por" : "Comparada con"}: ${l.origen}`, 440, 8), columnas[1], 8, normal, gris);
     y -= 16;
   }
   y -= 14;
