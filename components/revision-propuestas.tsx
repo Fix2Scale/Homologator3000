@@ -1,12 +1,19 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Anillo, Boton, SelloDecision, Hoja, type Sello } from "@/components/ui";
+import { Anillo, Boton, SelloDecision, Hoja, Estado, type Sello } from "@/components/ui";
 import { MapaPlan } from "@/components/mapa-plan";
 import type { EquivalenciaDemo, AsignaturaDemo } from "@/lib/demo";
-import { Check, X, FileSpreadsheet, RotateCcw, ArrowRight } from "lucide-react";
+import { convertirNota, type EscalaNota } from "@/modules/homologacion/escala";
+import { transicionar, responderResultado, eventoCambioDecision, type EstadoSolicitud, type Evento } from "@/modules/homologacion/flujo";
+import { generarCSV, nombreArchivo, type FilaHomologacion } from "@/modules/exportadores/csv";
+import { Check, X, FileText, RotateCcw, ArrowRight, Send, Download, MessageSquareWarning, ThumbsUp } from "lucide-react";
 
-type Props = { equivalencias: EquivalenciaDemo[]; asignaturas: AsignaturaDemo[]; umbrales: { automatico: number; revision: number }; creditosPrograma: number; excluidas: string[]; notaEquivalente: number };
+type DatosSolicitud = { aspirante: string; documento: string; institucionOrigen: string; codigoPrograma: string; versionPlan: string };
+type Props = {
+  equivalencias: EquivalenciaDemo[]; asignaturas: AsignaturaDemo[]; umbrales: { automatico: number; revision: number };
+  creditosPrograma: number; excluidas: string[]; escala: EscalaNota | undefined; solicitud: DatosSolicitud;
+};
 
 function frase(e: EquivalenciaDemo, u: Props["umbrales"]) {
   const d = e.destino.map((x) => x.nombre).join(" y ");
@@ -15,9 +22,33 @@ function frase(e: EquivalenciaDemo, u: Props["umbrales"]) {
   return `Solo cubre el ${e.cobertura}% de ${d}. La IA propone no homologar.`;
 }
 
-export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, creditosPrograma, excluidas, notaEquivalente }: Props) {
+const hoy = () => new Date().toISOString().slice(0, 10);
+const textoAccion: Record<string, string> = {
+  generar_resultado: "Resultado generado", enviar_resultado: "Resultado enviado al estudiante", aceptar: "El estudiante aceptó",
+  apelar: "El estudiante apeló", reabrir_por_apelacion: "Caso reabierto para revisión", exportar: "CSV exportado para el ERP",
+};
+
+export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, creditosPrograma, excluidas, escala, solicitud }: Props) {
   const [decisiones, setDecisiones] = useState<Record<string, Sello | undefined>>(() => Object.fromEntries(equivalencias.map((e) => [e.id, e.veredicto_humano])));
-  const decidir = (id: string, v?: Sello) => setDecisiones((d) => ({ ...d, [id]: v }));
+  const [estado, setEstado] = useState<EstadoSolicitud>("en_revision");
+  const [ronda, setRonda] = useState(1);
+  const [apeladas, setApeladas] = useState<{ ids: string[]; motivo: string } | null>(null);
+  const [eventos, setEventos] = useState<Evento[]>([]);
+  const editable = estado === "en_revision";
+
+  const avanzar = (r: { estado: EstadoSolicitud; evento: Evento }) => { setEstado(r.estado); setEventos((ev) => [r.evento, ...ev]); };
+  const decidir = (id: string, v?: Sello) => {
+    if (!editable) return;
+    if (v) setEventos((ev) => [eventoCambioDecision(id, decisiones[id], v, ronda), ...ev]);
+    setDecisiones((d) => ({ ...d, [id]: v }));
+  };
+
+  const nota = (e: EquivalenciaDemo) => {
+    const original = e.origen[0]?.nota ?? "";
+    if (!escala) return { texto: `sin escala para ${solicitud.institucionOrigen}`, valor: undefined };
+    const c = convertirNota(original, escala);
+    return c.ok ? { texto: `${original} → ${c.nota}`, valor: c.nota } : { texto: c.motivo, valor: undefined };
+  };
 
   const { pendientes, homologadas, creditos } = useMemo(() => {
     const homologadas = equivalencias.filter((e) => decisiones[e.id] === "homologa");
@@ -28,15 +59,43 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
   const codigosRechazados = new Set(equivalencias.filter((e) => decisiones[e.id] === "no_homologa").flatMap((e) => e.destino.map((d) => d.codigo)));
   const orden = [...equivalencias].sort((a, b) => Number(Boolean(decisiones[a.id])) - Number(Boolean(decisiones[b.id])));
 
+  // Demo: el estudiante apela la primera materia no homologada (en producción responde por su enlace).
+  const simularApelacion = () => {
+    const objetivo = equivalencias.find((e) => decisiones[e.id] === "no_homologa") ?? equivalencias[0];
+    const motivo = `Cursé ${objetivo.origen[0].nombre.toLowerCase()} con más horas de las que se consideraron. Adjunto el contenido completo.`;
+    avanzar(responderResultado(estado, { tipo: "apela", motivo, homologaciones: [objetivo.id] }));
+    setApeladas({ ids: [objetivo.id], motivo });
+  };
+  const reabrir = () => {
+    avanzar(transicionar(estado, "reabrir_por_apelacion", { detalle: { ronda: ronda + 1 } }));
+    setRonda((r) => r + 1);
+    // La materia apelada vuelve a quedar sin decidir para que el revisor la reconsidere.
+    setDecisiones((d) => ({ ...d, ...Object.fromEntries((apeladas?.ids ?? []).map((id) => [id, undefined])) }));
+  };
+  const exportar = () => {
+    const filas: FilaHomologacion[] = homologadas.flatMap((e) => e.destino.map((d) => ({
+      documento_aspirante: solicitud.documento, nombre_aspirante: solicitud.aspirante, codigo_programa: solicitud.codigoPrograma,
+      version_plan: solicitud.versionPlan, codigo_asignatura: d.codigo, nombre_asignatura: d.nombre, creditos: d.creditos,
+      semestre: d.semestre, nota: nota(e).valor ?? 0, institucion_origen: solicitud.institucionOrigen,
+      asignaturas_origen: e.origen.map((o) => o.nombre).join(" + "), fecha_decision: hoy(),
+    })));
+    const url = URL.createObjectURL(new Blob([generarCSV(filas)], { type: "text/csv;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: nombreArchivo(solicitud.documento, hoy()) });
+    a.click(); URL.revokeObjectURL(url);
+    avanzar(transicionar(estado, "exportar", { detalle: { filas: filas.length } }));
+  };
+
   return (
     <div className="grid lg:grid-cols-[1fr_300px] gap-6 items-start">
-      {/* En móvil el resumen y el botón del acta van primero */}
       <ol className="space-y-4 order-2 lg:order-1">
         {orden.map((e, i) => {
           const dec = decisiones[e.id];
+          const apelada = apeladas?.ids.includes(e.id) && ronda > 1;
+          const n = nota(e);
           return (
             <li key={e.id} className={`bg-[var(--hoja)] border rounded-[var(--radio)] transition-colors ${dec ? "border-[var(--regla)] opacity-90" : "border-[var(--acta)] shadow-[0_0_0_4px_var(--acta-2)]"}`} style={{ animationDelay: `${i * 40}ms` }}>
               <div className="p-5 md:p-6">
+                {apelada && !dec && <p className="mb-4 text-sm rounded-lg bg-[var(--sello-rev-2)] text-[var(--sello-rev)] px-3 py-2"><strong>Apelada por el estudiante:</strong> {apeladas?.motivo}</p>}
                 <div className="flex items-start gap-5">
                   <Anillo valor={e.cobertura} umbrales={umbrales} />
                   <div className="flex-1 min-w-0">
@@ -59,14 +118,14 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
                 {dec ? (
                   <>
                     <span className="text-sm text-[var(--tinta-2)]">Tu decisión:</span><SelloDecision v={dec} grande />
-                    {dec === "homologa" && <span className="mono text-sm text-[var(--tinta-2)]">nota {notaEquivalente}</span>}
-                    <button onClick={() => decidir(e.id, undefined)} className="ml-auto text-sm text-[var(--acta)] inline-flex items-center gap-1 hover:underline"><RotateCcw size={14} /> Cambiar</button>
+                    {dec === "homologa" && <span className="mono text-sm text-[var(--tinta-2)]" title="Conversión con la escala de la institución de origen">nota {n.texto}</span>}
+                    {editable && <button onClick={() => decidir(e.id, undefined)} className="ml-auto text-sm text-[var(--acta)] inline-flex items-center gap-1 hover:underline"><RotateCcw size={14} /> Cambiar</button>}
                   </>
                 ) : (
                   <>
                     <Boton variante="ok" onClick={() => decidir(e.id, "homologa")}><Check size={18} /> Homologar</Boton>
                     <Boton variante="no" onClick={() => decidir(e.id, "no_homologa")}><X size={18} /> No homologar</Boton>
-                    <span className="text-sm text-[var(--tinta-3)] ml-auto">Puedes cambiarlo antes de generar el acta.</span>
+                    <span className="text-sm text-[var(--tinta-3)] ml-auto">Puedes cambiarlo antes de enviar el resultado.</span>
                   </>
                 )}
               </div>
@@ -77,7 +136,7 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
 
       <aside className="order-1 lg:order-2 lg:sticky lg:top-6 space-y-4">
         <Hoja>
-          <div className="text-sm text-[var(--tinta-2)]">Avance</div>
+          <div className="flex items-center justify-between text-sm text-[var(--tinta-2)]"><span>Avance{ronda > 1 ? ` · ronda ${ronda}` : ""}</span><Estado e={estado} /></div>
           <div className="display text-3xl font-semibold mt-1">{equivalencias.length - pendientes} <span className="text-lg text-[var(--tinta-3)] font-normal">de {equivalencias.length} decididas</span></div>
           <div className="h-2 rounded-full bg-[var(--hoja-2)] mt-3 overflow-hidden"><div className="h-full bg-[var(--acta)] transition-all" style={{ width: `${((equivalencias.length - pendientes) / equivalencias.length) * 100}%` }} /></div>
           <dl className="grid grid-cols-2 gap-3 mt-5 text-sm">
@@ -85,10 +144,44 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
             <div><dt className="text-[var(--tinta-3)]">Del programa</dt><dd className="display text-2xl font-semibold">{((creditos / creditosPrograma) * 100).toFixed(1)}%</dd></div>
           </dl>
           <div className="mt-5 space-y-2">
-            <Boton tam="lg" className="w-full" disabled={pendientes > 0}><FileSpreadsheet size={18} /> Generar acta FO-GAP-01</Boton>
-            {pendientes > 0 && <p className="text-xs text-center text-[var(--tinta-3)]">Decide {pendientes === 1 ? "la propuesta que falta" : `las ${pendientes} propuestas que faltan`} para generar el acta.</p>}
+            {estado === "en_revision" && <>
+              <Boton tam="lg" className="w-full" disabled={pendientes > 0} onClick={() => avanzar(transicionar(estado, "generar_resultado", { detalle: { ronda, creditos } }))}><FileText size={18} /> Generar resultado</Boton>
+              {pendientes > 0 && <p className="text-xs text-center text-[var(--tinta-3)]">Decide {pendientes === 1 ? "la propuesta que falta" : `las ${pendientes} propuestas que faltan`} para generar el resultado.</p>}
+            </>}
+            {estado === "aprobada" && <>
+              <Boton tam="lg" className="w-full" onClick={() => avanzar(transicionar(estado, "enviar_resultado", { detalle: { ronda } }))}><Send size={18} /> Enviar al estudiante</Boton>
+              <p className="text-xs text-center text-[var(--tinta-3)]">Recibe el PDF y un enlace para aceptar o apelar. Sin su aceptación el caso no se cierra.</p>
+            </>}
+            {estado === "resultado_enviado" && <>
+              <p className="text-sm text-[var(--tinta-2)]">Esperando la respuesta del estudiante.</p>
+              <div className="rounded-lg border border-dashed border-[var(--regla)] p-3 space-y-2">
+                <div className="text-[11px] uppercase tracking-wide text-[var(--tinta-3)]">Demo: simular la respuesta</div>
+                <Boton variante="secundario" className="w-full" onClick={() => avanzar(responderResultado(estado, { tipo: "acepta" }))}><ThumbsUp size={16} /> Acepta</Boton>
+                <Boton variante="secundario" className="w-full" onClick={simularApelacion}><MessageSquareWarning size={16} /> Apela una materia</Boton>
+              </div>
+            </>}
+            {estado === "apelada" && <>
+              <p className="text-sm text-[var(--tinta-2)]">El estudiante apeló. La materia vuelve a tu cola con su motivo; el resto de decisiones se conserva.</p>
+              <Boton tam="lg" className="w-full" onClick={reabrir}><RotateCcw size={18} /> Revisar la apelación</Boton>
+            </>}
+            {estado === "aceptada" && <>
+              <Boton tam="lg" className="w-full" onClick={exportar}><Download size={18} /> Descargar CSV para el ERP</Boton>
+              <p className="text-xs text-center text-[var(--tinta-3)]">Un archivo con una fila por asignatura homologada, listo para cargar.</p>
+            </>}
+            {estado === "cerrada" && <p className="text-sm text-[var(--tinta-2)]">Caso cerrado. Pasa a Financiera para el recibo de matrícula.</p>}
           </div>
         </Hoja>
+        {eventos.length > 0 && (
+          <Hoja>
+            <div className="text-sm font-medium mb-3">Historial</div>
+            <ol className="space-y-2 text-sm">
+              {eventos.slice(0, 8).map((ev, i) => (
+                <li key={i} className="flex gap-2"><span className="mono text-xs text-[var(--tinta-3)] shrink-0 pt-0.5">{ev.en.slice(11, 16)}</span>
+                  <span>{ev.tipo === "decision" ? `Decisión: ${equivalencias.find((x) => x.id === ev.detalle.homologacion_id)?.destino[0].nombre ?? ""} → ${String(ev.detalle.despues).replace("_", " ")}` : textoAccion[String(ev.detalle.accion)] ?? String(ev.detalle.accion)}</span></li>
+              ))}
+            </ol>
+          </Hoja>
+        )}
         <Hoja>
           <div className="text-sm font-medium mb-3">Así queda el plan</div>
           <MapaPlan compacto asignaturas={asignaturas} leyenda={["homologada", "revisar", "rechazada", "excluida"]}

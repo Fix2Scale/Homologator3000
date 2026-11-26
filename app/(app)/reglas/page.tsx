@@ -1,6 +1,7 @@
 "use client";
 import { Encabezado, Hoja, Boton, Ayuda } from "@/components/ui";
-import { reglasDemo, asignaturasDemo } from "@/lib/demo";
+import { reglasDemo, asignaturasDemo, escalasDemo, requisitosDemo } from "@/lib/demo";
+import { EditorEscalas, EditorChecklist } from "@/components/editores-reglas";
 import { usePrograma } from "@/lib/programas-store";
 import Link from "next/link";
 
@@ -41,10 +42,12 @@ export default function Reglas() {
         </Hoja>
         <Hoja className="space-y-5">
           <h2 className="text-lg font-semibold">Equivalencia de notas de otras instituciones</h2>
-          <p className="text-sm text-[var(--tinta-2)]">Cuando la institución de origen califica distinto, di qué nota se registra en el acta.</p>
-          <table className="w-full text-sm"><thead className="text-left text-xs text-[var(--tinta-3)]"><tr><th className="pb-2">Institución</th><th className="pb-2">Nota de origen</th><th className="pb-2">Se registra como</th></tr></thead>
-            <tbody><tr className="border-t border-[var(--regla)]"><td className="py-2">SENA</td><td className="py-2 mono">A (Aprobado)</td><td className="py-2 mono">3.5</td></tr></tbody></table>
-          <Boton variante="secundario">+ Agregar institución</Boton>
+          <p className="text-sm text-[var(--tinta-2)]">Cada institución de origen califica distinto. Di qué nota se registra en el resultado.</p>
+          <EditorEscalas iniciales={escalasDemo} />
+        </Hoja>
+        <Hoja className="space-y-5">
+          <h2 className="text-lg font-semibold">Documentos que se piden</h2>
+          <EditorChecklist iniciales={requisitosDemo} />
         </Hoja>
         <Hoja className="space-y-5">
           <h2 className="text-lg font-semibold">Asignaturas que nunca se homologan</h2>

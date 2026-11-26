@@ -1,3 +1,6 @@
+import type { EscalaNota } from "@/modules/homologacion/escala";
+import type { RequisitoDocumento, TipoSolicitud } from "@/modules/ingesta/checklist";
+
 /**
  * Datos de ejemplo para modo demo (sin Supabase) tomados del caso real de los anexos:
  * SENA Tecnología en Química Aplicada a la Industria → Ingeniería Química FUA (FO-GAP-01, 11 ene 2023).
@@ -19,9 +22,35 @@ export const reglasDemo = {
   horas_por_credito: 48,
   semestre_minimo: 6,
   asignaturas_excluidas: ["3657", "417", "3654"],
-  escala_notas: { SENA: { "A (Aprobado)": 3.5 } },
   instrucciones_adicionales:
     "Para programas tecnológicos del SENA comparar resultados de aprendizaje y criterios de evaluación de cada competencia contra los RA del syllabus. Reconocer la etapa productiva como práctica empresarial.",
+};
+
+// M4 · Escalas de notas por institución de origen (tabla escala_nota). La del SENA es la del caso real.
+export const escalasDemo: EscalaNota[] = [
+  { tipo: "letras", institucion: "SENA", reglas: [{ valor: "A", nota: 3.5 }, { valor: "D", nota: 0 }] },
+  { tipo: "rangos", institucion: "Universidad Nacional de San Luis (Argentina)", reglas: [
+    { desde: 1, hasta: 2, nota: 1 }, { desde: 3, hasta: 4, nota: 2 }, { desde: 5, hasta: 6, nota: 3 }, { desde: 7, hasta: 8, nota: 4 }, { desde: 9, hasta: 10, nota: 5 },
+  ] },
+];
+
+// M6 · Documentos requeridos por tipo de solicitud (tabla requisito_documento). Bloqueante = sin él no se analiza.
+export const requisitosDemo: Record<TipoSolicitud, RequisitoDocumento[]> = {
+  transferencia: [
+    { tipo_documento: "certificado_notas", nombre: "Certificado de calificaciones", descripcion: "Materias aprobadas hasta hoy con nota y créditos. No hace falta diploma: el estudiante no terminó allá.", obligatorio: true, bloqueante: true, orden: 1 },
+    { tipo_documento: "plan_estudios", nombre: "Contenidos programáticos", descripcion: "Qué se enseñó en cada materia aprobada. Casi siempre la otra universidad los entrega en un solo PDF.", obligatorio: true, bloqueante: true, orden: 2 },
+    { tipo_documento: "certificado_conducta", nombre: "Certificado de buena conducta", descripcion: "Lo pide el reglamento para admitir por traslado. Si falta, el análisis sigue y la solicitud queda marcada.", obligatorio: true, bloqueante: false, orden: 3 },
+  ],
+  programa: [
+    { tipo_documento: "diploma", nombre: "Diploma o título", descripcion: "Prueba que terminó el programa. PDF o foto legible.", obligatorio: true, bloqueante: true, orden: 1 },
+    { tipo_documento: "certificado_notas", nombre: "Certificado de calificaciones", descripcion: "Lista de materias o competencias aprobadas con su nota y horas. Es el documento más importante.", obligatorio: true, bloqueante: true, orden: 2 },
+    { tipo_documento: "plan_estudios", nombre: "Contenidos programáticos", descripcion: "Qué se enseñó en cada materia. Puede ser un solo PDF del programa o varios archivos.", obligatorio: true, bloqueante: true, orden: 3 },
+    { tipo_documento: "acta_grado", nombre: "Acta de grado", descripcion: "Opcional si el diploma ya tiene fecha y número de registro.", obligatorio: false, bloqueante: false, orden: 4 },
+  ],
+  asignatura: [
+    { tipo_documento: "contenido_programatico", nombre: "Contenido de la asignatura", descripcion: "Temario, objetivos y bibliografía de la materia cursada.", obligatorio: true, bloqueante: true, orden: 1 },
+    { tipo_documento: "certificado_notas", nombre: "Certificado de la nota", descripcion: "Si ya terminó la materia. Sin nota se puede analizar pero no registrar.", obligatorio: true, bloqueante: false, orden: 2 },
+  ],
 };
 
 export const programaDemo = {
