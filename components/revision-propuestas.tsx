@@ -1,6 +1,5 @@
 "use client";
 import { useMemo, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Anillo, Boton, SelloDecision, Hoja, Estado, type Sello } from "@/components/ui";
 import { MapaPlan } from "@/components/mapa-plan";
@@ -43,7 +42,6 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
   const [enlace, setEnlace] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ocupado, iniciar] = useTransition();
-  const router = useRouter();
   const editable = estado === "en_revision" && !ocupado;
   const real = modo === "supabase";
 
@@ -94,9 +92,9 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
     avanzar(transicionar(estado, "reabrir_por_apelacion", { detalle: { ronda: real ? ronda : ronda + 1 } }));
     // Con base de datos la ronda ya cuenta la apelación (1 + apelaciones); en demo se suma aquí.
     if (!real) setRonda((r) => r + 1);
-    // La materia apelada vuelve a quedar sin decidir para que el revisor la reconsidere.
+    // La materia apelada vuelve a quedar sin decidir para que el revisor la reconsidere. No se recarga
+    // la página: un refresh dentro de la transición la deja "ocupada" y se perderían los clics.
     setDecisiones((d) => ({ ...d, ...Object.fromEntries((apeladas?.ids ?? []).map((id) => [id, undefined])) }));
-    if (real) router.refresh();
   });
   const generar = () => guardar(() => avanzarSolicitud(solicitudId, "generar_resultado"), () => avanzar(transicionar(estado, "generar_resultado", { detalle: { ronda, creditos } })));
   const enviar = () => guardar(() => enviarResultado(solicitudId, window.location.origin), (r) => { setEnlace(r.enlace ?? null); avanzar(transicionar(estado, "enviar_resultado", { detalle: { ronda } })); });
@@ -156,8 +154,8 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
                   </>
                 ) : (
                   <>
-                    <Boton variante="ok" onClick={() => decidir(e.id, "homologa")}><Check size={18} /> Homologar</Boton>
-                    <Boton variante="no" onClick={() => decidir(e.id, "no_homologa")}><X size={18} /> No homologar</Boton>
+                    <Boton variante="ok" disabled={!editable} onClick={() => decidir(e.id, "homologa")}><Check size={18} /> Homologar</Boton>
+                    <Boton variante="no" disabled={!editable} onClick={() => decidir(e.id, "no_homologa")}><X size={18} /> No homologar</Boton>
                     <span className="text-sm text-[var(--tinta-3)] ml-auto">Puedes cambiarlo antes de enviar el resultado.</span>
                   </>
                 )}
