@@ -66,6 +66,7 @@ export const textoEstado: Record<string, { t: string; tono: "neutro" | "ok" | "r
   rechazada: { t: "Rechazada", tono: "neutro" },
   cerrada: { t: "Cerrada", tono: "ok" },
   extraido: { t: "Leído", tono: "ok" },
+  error: { t: "Error", tono: "rev" },
   pendiente: { t: "Falta", tono: "rev" },
   cargado: { t: "Cargado", tono: "ok" },
 };

@@ -1,21 +1,27 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Anillo, Boton, SelloDecision, Hoja, Estado, type Sello } from "@/components/ui";
 import { MapaPlan } from "@/components/mapa-plan";
-import type { EquivalenciaDemo, AsignaturaDemo } from "@/lib/demo";
+import type { AsignaturaDemo } from "@/lib/demo";
+import type { PropuestaVista } from "@/lib/datos/consultas";
+import { decidirPropuesta, avanzarSolicitud, enviarResultado } from "@/lib/datos/acciones";
 import { convertirNota, type EscalaNota } from "@/modules/homologacion/escala";
 import { transicionar, responderResultado, eventoCambioDecision, type EstadoSolicitud, type Evento } from "@/modules/homologacion/flujo";
 import { generarCSV, nombreArchivo, type FilaHomologacion } from "@/modules/exportadores/csv";
-import { Check, X, FileText, RotateCcw, ArrowRight, Send, Download, MessageSquareWarning, ThumbsUp } from "lucide-react";
+import { Check, X, FileText, RotateCcw, ArrowRight, Send, Download, MessageSquareWarning, ThumbsUp, Copy } from "lucide-react";
 
 type DatosSolicitud = { aspirante: string; documento: string; institucionOrigen: string; codigoPrograma: string; versionPlan: string };
 type Props = {
-  equivalencias: EquivalenciaDemo[]; asignaturas: AsignaturaDemo[]; umbrales: { automatico: number; revision: number };
+  equivalencias: PropuestaVista[]; asignaturas: AsignaturaDemo[]; umbrales: { automatico: number; revision: number };
   creditosPrograma: number; excluidas: string[]; escala: EscalaNota | undefined; solicitud: DatosSolicitud;
+  /** demo: todo en memoria y la respuesta del estudiante se simula. supabase: cada paso se guarda. */
+  modo: "demo" | "supabase"; solicitudId: string; estadoInicial: EstadoSolicitud; rondaInicial: number;
+  apelacion?: { ids: string[]; motivo: string } | null;
 };
 
-function frase(e: EquivalenciaDemo, u: Props["umbrales"]) {
+function frase(e: PropuestaVista, u: Props["umbrales"]) {
   const d = e.destino.map((x) => x.nombre).join(" y ");
   if (e.cobertura >= u.automatico) return `Cubre el ${e.cobertura}% de lo que exige ${d}. La IA propone homologar.`;
   if (e.cobertura >= u.revision) return `Cubre el ${e.cobertura}% de ${d}. Es una zona gris: la decisión es tuya.`;
@@ -28,23 +34,41 @@ const textoAccion: Record<string, string> = {
   apelar: "El estudiante apeló", reabrir_por_apelacion: "Caso reabierto para revisión", exportar: "CSV exportado para el ERP",
 };
 
-export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, creditosPrograma, excluidas, escala, solicitud }: Props) {
+export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, creditosPrograma, excluidas, escala, solicitud, modo, solicitudId, estadoInicial, rondaInicial, apelacion }: Props) {
   const [decisiones, setDecisiones] = useState<Record<string, Sello | undefined>>(() => Object.fromEntries(equivalencias.map((e) => [e.id, e.veredicto_humano])));
-  const [estado, setEstado] = useState<EstadoSolicitud>("en_revision");
-  const [ronda, setRonda] = useState(1);
-  const [apeladas, setApeladas] = useState<{ ids: string[]; motivo: string } | null>(null);
+  const [estado, setEstado] = useState<EstadoSolicitud>(estadoInicial);
+  const [ronda, setRonda] = useState(rondaInicial);
+  const [apeladas, setApeladas] = useState<{ ids: string[]; motivo: string } | null>(apelacion ?? null);
   const [eventos, setEventos] = useState<Evento[]>([]);
-  const editable = estado === "en_revision";
+  const [enlace, setEnlace] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ocupado, iniciar] = useTransition();
+  const router = useRouter();
+  const editable = estado === "en_revision" && !ocupado;
+  const real = modo === "supabase";
 
+  /** En modo real primero guarda en el servidor; si falla, no cambia la pantalla. */
+  const guardar = (enServidor: () => Promise<{ ok: boolean; error?: string; enlace?: string }>, enPantalla: (r: { enlace?: string }) => void) => {
+    if (!real) { enPantalla({}); return; }
+    iniciar(async () => {
+      const r = await enServidor();
+      if (!r.ok) { setError(r.error ?? "No se pudo guardar."); return; }
+      setError(null); enPantalla(r);
+    });
+  };
   const avanzar = (r: { estado: EstadoSolicitud; evento: Evento }) => { setEstado(r.estado); setEventos((ev) => [r.evento, ...ev]); };
   const decidir = (id: string, v?: Sello) => {
     if (!editable) return;
-    if (v) setEventos((ev) => [eventoCambioDecision(id, decisiones[id], v, ronda), ...ev]);
-    setDecisiones((d) => ({ ...d, [id]: v }));
+    const veredicto = v === "homologa" || v === "no_homologa" ? v : null;
+    guardar(() => decidirPropuesta(id, veredicto), () => {
+      if (v) setEventos((ev) => [eventoCambioDecision(id, decisiones[id], v, ronda), ...ev]);
+      setDecisiones((d) => ({ ...d, [id]: v }));
+    });
   };
 
-  const nota = (e: EquivalenciaDemo) => {
+  const nota = (e: PropuestaVista) => {
     const original = e.origen[0]?.nota ?? "";
+    if (real) return e.nota_normalizada != null ? { texto: `${original} → ${e.nota_normalizada}`, valor: e.nota_normalizada } : { texto: `${original} (sin escala configurada)`, valor: undefined };
     if (!escala) return { texto: `sin escala para ${solicitud.institucionOrigen}`, valor: undefined };
     const c = convertirNota(original, escala);
     return c.ok ? { texto: `${original} → ${c.nota}`, valor: c.nota } : { texto: c.motivo, valor: undefined };
@@ -66,13 +90,21 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
     avanzar(responderResultado(estado, { tipo: "apela", motivo, homologaciones: [objetivo.id] }));
     setApeladas({ ids: [objetivo.id], motivo });
   };
-  const reabrir = () => {
+  const reabrir = () => guardar(() => avanzarSolicitud(solicitudId, "reabrir_por_apelacion"), () => {
     avanzar(transicionar(estado, "reabrir_por_apelacion", { detalle: { ronda: ronda + 1 } }));
     setRonda((r) => r + 1);
     // La materia apelada vuelve a quedar sin decidir para que el revisor la reconsidere.
     setDecisiones((d) => ({ ...d, ...Object.fromEntries((apeladas?.ids ?? []).map((id) => [id, undefined])) }));
-  };
+    if (real) router.refresh();
+  });
+  const generar = () => guardar(() => avanzarSolicitud(solicitudId, "generar_resultado"), () => avanzar(transicionar(estado, "generar_resultado", { detalle: { ronda, creditos } })));
+  const enviar = () => guardar(() => enviarResultado(solicitudId, window.location.origin), (r) => { setEnlace(r.enlace ?? null); avanzar(transicionar(estado, "enviar_resultado", { detalle: { ronda } })); });
   const exportar = () => {
+    if (real) {
+      Object.assign(document.createElement("a"), { href: `/api/solicitudes/${solicitudId}/csv`, download: "" }).click();
+      if (estado === "aceptada") guardar(() => avanzarSolicitud(solicitudId, "exportar"), () => avanzar(transicionar(estado, "exportar")));
+      return;
+    }
     const filas: FilaHomologacion[] = homologadas.flatMap((e) => e.destino.map((d) => ({
       documento_aspirante: solicitud.documento, nombre_aspirante: solicitud.aspirante, codigo_programa: solicitud.codigoPrograma,
       version_plan: solicitud.versionPlan, codigo_asignatura: d.codigo, nombre_asignatura: d.nombre, creditos: d.creditos,
@@ -145,30 +177,42 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
           </dl>
           <div className="mt-5 space-y-2">
             {estado === "en_revision" && <>
-              <Boton tam="lg" className="w-full" disabled={pendientes > 0} onClick={() => avanzar(transicionar(estado, "generar_resultado", { detalle: { ronda, creditos } }))}><FileText size={18} /> Generar resultado</Boton>
+              <Boton tam="lg" className="w-full" disabled={pendientes > 0 || ocupado} onClick={generar}><FileText size={18} /> Generar resultado</Boton>
               {pendientes > 0 && <p className="text-xs text-center text-[var(--tinta-3)]">Decide {pendientes === 1 ? "la propuesta que falta" : `las ${pendientes} propuestas que faltan`} para generar el resultado.</p>}
             </>}
             {estado === "aprobada" && <>
-              <Boton tam="lg" className="w-full" onClick={() => avanzar(transicionar(estado, "enviar_resultado", { detalle: { ronda } }))}><Send size={18} /> Enviar al estudiante</Boton>
-              <p className="text-xs text-center text-[var(--tinta-3)]">Recibe el PDF y un enlace para aceptar o apelar. Sin su aceptación el caso no se cierra.</p>
+              <Boton tam="lg" className="w-full" disabled={ocupado} onClick={enviar}><Send size={18} /> Enviar al estudiante</Boton>
+              {real && <a className="block text-sm text-center text-[var(--acta)] underline" href={`/api/solicitudes/${solicitudId}/resultado`} target="_blank">Ver el PDF del resultado</a>}
+              <p className="text-xs text-center text-[var(--tinta-3)]">Se crea un enlace para que el estudiante vea el resultado y acepte o apele. Sin su aceptación el caso no se cierra.</p>
             </>}
             {estado === "resultado_enviado" && <>
               <p className="text-sm text-[var(--tinta-2)]">Esperando la respuesta del estudiante.</p>
-              <div className="rounded-lg border border-dashed border-[var(--regla)] p-3 space-y-2">
+              {enlace && <div className="rounded-lg bg-[var(--acta-2)] p-3 text-sm space-y-2">
+                <div className="font-medium">Envíale este enlace al estudiante</div>
+                <div className="mono text-xs break-all">{enlace}</div>
+                <Boton variante="secundario" className="w-full" onClick={() => navigator.clipboard.writeText(enlace)}><Copy size={14} /> Copiar enlace</Boton>
+                <p className="text-xs text-[var(--tinta-2)]">Vence en 30 días. Por seguridad no se vuelve a mostrar: cópialo ahora.</p>
+              </div>}
+              {real && <a className="block text-sm text-[var(--acta)] underline" href={`/api/solicitudes/${solicitudId}/resultado`} target="_blank">Ver el PDF del resultado</a>}
+              {!real && <div className="rounded-lg border border-dashed border-[var(--regla)] p-3 space-y-2">
                 <div className="text-[11px] uppercase tracking-wide text-[var(--tinta-3)]">Demo: simular la respuesta</div>
                 <Boton variante="secundario" className="w-full" onClick={() => avanzar(responderResultado(estado, { tipo: "acepta" }))}><ThumbsUp size={16} /> Acepta</Boton>
                 <Boton variante="secundario" className="w-full" onClick={simularApelacion}><MessageSquareWarning size={16} /> Apela una materia</Boton>
-              </div>
+              </div>}
             </>}
             {estado === "apelada" && <>
               <p className="text-sm text-[var(--tinta-2)]">El estudiante apeló. La materia vuelve a tu cola con su motivo; el resto de decisiones se conserva.</p>
-              <Boton tam="lg" className="w-full" onClick={reabrir}><RotateCcw size={18} /> Revisar la apelación</Boton>
+              <Boton tam="lg" className="w-full" disabled={ocupado} onClick={reabrir}><RotateCcw size={18} /> Revisar la apelación</Boton>
             </>}
             {estado === "aceptada" && <>
               <Boton tam="lg" className="w-full" onClick={exportar}><Download size={18} /> Descargar CSV para el ERP</Boton>
               <p className="text-xs text-center text-[var(--tinta-3)]">Un archivo con una fila por asignatura homologada, listo para cargar.</p>
             </>}
-            {estado === "cerrada" && <p className="text-sm text-[var(--tinta-2)]">Caso cerrado. Pasa a Financiera para el recibo de matrícula.</p>}
+            {estado === "cerrada" && <>
+              <p className="text-sm text-[var(--tinta-2)]">Caso cerrado. Pasa a Financiera para el recibo de matrícula.</p>
+              {real && <a className="block text-sm text-[var(--acta)] underline" href={`/api/solicitudes/${solicitudId}/csv`}>Descargar el CSV otra vez</a>}
+            </>}
+            {error && <p className="text-sm text-[var(--sello-no)]">{error}</p>}
           </div>
         </Hoja>
         {eventos.length > 0 && (

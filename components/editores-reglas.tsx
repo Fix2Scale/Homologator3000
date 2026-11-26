@@ -3,15 +3,30 @@
  * Editores de Reglas para M4 (escala de notas por institución de origen) y M6 (checklist de documentos).
  * En modo demo guardan en memoria; con Supabase escriben en escala_nota y requisito_documento.
  */
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Boton } from "@/components/ui";
 import { validarEscala, convertirNota, type EscalaNota, type ReglaRango, type ReglaLetra } from "@/modules/homologacion/escala";
 import type { RequisitoDocumento, TipoSolicitud } from "@/modules/ingesta/checklist";
 import { Trash2, Lock } from "lucide-react";
 
+type Guardado = { ok: boolean; error?: string };
+
+/** Botón de guardar con estado; en modo demo no hay a dónde guardar. */
+function Guardar({ alGuardar }: { alGuardar?: () => Promise<Guardado> }) {
+  const [mensaje, setMensaje] = useState<string | null>(null);
+  const [guardando, iniciar] = useTransition();
+  if (!alGuardar) return <p className="text-xs text-[var(--tinta-3)]">Modo demo: los cambios no se guardan.</p>;
+  return (
+    <div className="flex items-center gap-3">
+      <Boton disabled={guardando} onClick={() => iniciar(async () => { const r = await alGuardar(); setMensaje(r.ok ? "Guardado." : r.error ?? "No se pudo guardar."); })}>{guardando ? "Guardando…" : "Guardar"}</Boton>
+      {mensaje && <span className="text-sm text-[var(--tinta-2)]">{mensaje}</span>}
+    </div>
+  );
+}
+
 const celda = "w-full rounded-md border border-[var(--regla)] bg-[var(--hoja)] px-2 py-1.5 text-sm mono";
 
-export function EditorEscalas({ iniciales }: { iniciales: EscalaNota[] }) {
+export function EditorEscalas({ iniciales, guardar }: { iniciales: EscalaNota[]; guardar?: (escalas: EscalaNota[]) => Promise<Guardado> }) {
   const [escalas, setEscalas] = useState(iniciales);
   const [elegida, setElegida] = useState(0);
   const [prueba, setPrueba] = useState("");
@@ -71,13 +86,14 @@ export function EditorEscalas({ iniciales }: { iniciales: EscalaNota[] }) {
         <Boton variante="secundario" onClick={() => agregar("rangos")}>+ Institución con números</Boton>
         <Boton variante="secundario" onClick={() => agregar("letras")}>+ Institución con letras</Boton>
       </div>
+      <Guardar alGuardar={guardar ? () => guardar(escalas) : undefined} />
     </div>
   );
 }
 
 const nombresTipo: Record<TipoSolicitud, string> = { transferencia: "Traslado", programa: "Programa con título", asignatura: "Asignaturas sueltas" };
 
-export function EditorChecklist({ iniciales }: { iniciales: Record<TipoSolicitud, RequisitoDocumento[]> }) {
+export function EditorChecklist({ iniciales, guardar }: { iniciales: Record<TipoSolicitud, RequisitoDocumento[]>; guardar?: (porTipo: Record<TipoSolicitud, RequisitoDocumento[]>) => Promise<Guardado> }) {
   const [porTipo, setPorTipo] = useState(iniciales);
   const [tipo, setTipo] = useState<TipoSolicitud>("transferencia");
   const lista = porTipo[tipo];
@@ -111,6 +127,7 @@ export function EditorChecklist({ iniciales }: { iniciales: Record<TipoSolicitud
         </tbody>
       </table>
       <p className="text-sm text-[var(--tinta-2)]">Si falta un documento <strong>bloqueante</strong>, la solicitud no se puede analizar. Si falta uno que se pide pero no bloquea, el análisis sigue y la solicitud queda marcada como incompleta.</p>
+      <Guardar alGuardar={guardar ? () => guardar(porTipo) : undefined} />
     </div>
   );
 }

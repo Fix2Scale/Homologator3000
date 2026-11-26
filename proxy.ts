@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLICAS = ["/login", "/auth", "/api/salud"];
+// /r/ y /api/resultado/ se autorizan con el token del estudiante; /api/trabajos/ valida sesión o CRON_SECRET.
+const PUBLICAS = ["/login", "/auth", "/api/salud", "/r/", "/api/resultado/", "/api/trabajos/"];
 
 export async function proxy(req: NextRequest) {
   // Modo demo: sin Supabase configurado, todo es accesible.

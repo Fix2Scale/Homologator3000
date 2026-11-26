@@ -1,63 +1,42 @@
-"use client";
-import { Encabezado, Hoja, Boton, Ayuda } from "@/components/ui";
-import { reglasDemo, asignaturasDemo, escalasDemo, requisitosDemo } from "@/lib/demo";
-import { EditorEscalas, EditorChecklist } from "@/components/editores-reglas";
-import { usePrograma } from "@/lib/programas-store";
 import Link from "next/link";
+import { Encabezado, Hoja, Ayuda } from "@/components/ui";
+import { FormularioReglas } from "@/components/formulario-reglas";
+import { EditorEscalas, EditorChecklist } from "@/components/editores-reglas";
+import { obtenerReglas, obtenerEscalas, obtenerRequisitos, obtenerPlan, modoDatos } from "@/lib/datos/consultas";
+import { guardarEscalas, guardarRequisitos } from "@/lib/datos/acciones";
 
-const input = "w-full rounded-lg border border-[var(--regla)] bg-[var(--hoja)] px-4 py-3 text-[15px] mono";
-function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string; children: React.ReactNode }) {
-  return <label className="block"><span className="block text-sm font-medium mb-1">{etiqueta}</span>{ayuda && <span className="block text-sm text-[var(--tinta-2)] mb-2">{ayuda}</span>}{children}</label>;
-}
+export const dynamic = "force-dynamic";
 
-export default function Reglas() {
-  const { activo } = usePrograma();
-  const r = reglasDemo;
-  const excluidas = asignaturasDemo.filter((a) => r.asignaturas_excluidas.includes(a.codigo));
+export default async function Reglas() {
+  const modo = modoDatos();
+  const [r, escalas, requisitos, { programa, asignaturas }] = await Promise.all([obtenerReglas(), obtenerEscalas(), obtenerRequisitos(), obtenerPlan()]);
+  const excluidas = asignaturas.filter((a) => r.asignaturas_excluidas.includes(a.codigo));
   return (
     <>
-      <Encabezado titulo="Reglas de homologación" sub={`Lo que la universidad decide y la IA obedece. Aplican a ${activo.nombre}; cada programa puede tener las suyas.`} accion={<Boton tam="lg">Guardar reglas</Boton>} />
-
-      {!activo.conDatos && <div className="mb-6"><Ayuda><strong>{activo.nombre} usa las reglas generales de la universidad.</strong> Cambia cualquier valor y se guardará solo para este programa.</Ayuda></div>}
+      <Encabezado titulo="Reglas de homologación" sub={`Lo que la universidad decide y la IA obedece.${programa ? ` Aplican a ${programa.nombre}.` : ""}`} />
       <Hoja className="mb-6 bg-[var(--acta-2)] border-[var(--acta-2)]">
         <div className="text-xs uppercase tracking-wide text-[var(--acta)] mb-2">Con estas reglas, así se comporta el sistema</div>
         <p className="text-[15px] leading-relaxed">
           Si una materia cubre <strong>{r.umbral_automatico}% o más</strong> de lo que exige el syllabus, la IA propone homologarla. Entre <strong>{r.umbral_revision}% y {r.umbral_automatico}%</strong> te la marca para que decidas. Por debajo, propone rechazarla.
-          Solo mira asignaturas desde <strong>{r.semestre_minimo}º semestre</strong>, cuenta <strong>{r.horas_por_credito} horas por crédito</strong>, exige nota mínima <strong>{r.nota_minima}</strong>, {activo.conDatos ? <> y nunca homologa {excluidas.map((a) => a.nombre).join(", ")}.</> : "."}
+          Cuenta <strong>{r.horas_por_credito} horas por crédito</strong>{r.nota_minima != null && <>, exige nota mínima <strong>{r.nota_minima}</strong></>}{r.semestre_minimo ? <>, a quien ya tiene un título solo le mira asignaturas desde <strong>{r.semestre_minimo}º semestre</strong></> : null}{excluidas.length ? <> y nunca homologa {excluidas.map((a) => a.nombre).join(", ")}</> : null}.
         </p>
       </Hoja>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <Hoja className="space-y-5">
-          <h2 className="text-lg font-semibold">Cuándo proponer homologar</h2>
-          <Campo etiqueta="Proponer homologar desde (%)" ayuda="Cobertura mínima de resultados de aprendizaje y contenidos."><input className={input} type="number" defaultValue={r.umbral_automatico} /></Campo>
-          <Campo etiqueta="Pedir tu decisión desde (%)" ayuda="Zona gris. Por debajo de esto la IA propone rechazar."><input className={input} type="number" defaultValue={r.umbral_revision} /></Campo>
-          <Campo etiqueta="Tope de créditos homologables (% del programa)" ayuda="Deja vacío si el reglamento no fija tope."><input className={input} type="number" placeholder="Sin tope" defaultValue={r.tope_porcentaje_creditos ?? ""} /></Campo>
-        </Hoja>
-        <Hoja className="space-y-5">
-          <h2 className="text-lg font-semibold">Cómo contar créditos y notas</h2>
-          <Campo etiqueta="Horas por crédito" ayuda="Para convertir programas que reportan horas, como el SENA."><input className={input} type="number" defaultValue={r.horas_por_credito} /></Campo>
-          <Campo etiqueta="Nota mínima para reconocer (0 a 5)"><input className={input} type="number" step="0.1" defaultValue={r.nota_minima} /></Campo>
-          <Campo etiqueta="Semestre mínimo a considerar" ayuda="Para tecnologías el programa no homologa ciencias básicas."><input className={input} type="number" defaultValue={r.semestre_minimo} /></Campo>
-        </Hoja>
+      <FormularioReglas r={r} modo={modo} />
+
+      <div className="grid md:grid-cols-2 gap-6 mt-6">
         <Hoja className="space-y-5">
           <h2 className="text-lg font-semibold">Equivalencia de notas de otras instituciones</h2>
           <p className="text-sm text-[var(--tinta-2)]">Cada institución de origen califica distinto. Di qué nota se registra en el resultado.</p>
-          <EditorEscalas iniciales={escalasDemo} />
+          <EditorEscalas iniciales={escalas} guardar={modo === "supabase" ? guardarEscalas : undefined} />
         </Hoja>
         <Hoja className="space-y-5">
           <h2 className="text-lg font-semibold">Documentos que se piden</h2>
-          <EditorChecklist iniciales={requisitosDemo} />
+          <EditorChecklist iniciales={requisitos} guardar={modo === "supabase" ? guardarRequisitos : undefined} />
         </Hoja>
-        <Hoja className="space-y-5">
+        <Hoja className="space-y-5 md:col-span-2">
           <h2 className="text-lg font-semibold">Asignaturas que nunca se homologan</h2>
-          <ul className="text-sm space-y-1">{(activo.conDatos ? excluidas : []).map((a) => <li key={a.codigo} className="flex justify-between border-b border-[var(--regla)] py-2"><span>{a.nombre}</span><span className="mono text-[var(--tinta-3)]">{a.codigo}</span></li>)}</ul>
-          <Boton variante="secundario">+ Agregar asignatura</Boton>
-        </Hoja>
-        <Hoja className="md:col-span-2 space-y-3">
-          <h2 className="text-lg font-semibold">Instrucciones adicionales para la IA</h2>
-          <p className="text-sm text-[var(--tinta-2)]">Escríbelo como se lo explicarías a un docente nuevo. Se aplica en cada análisis.</p>
-          <textarea className="w-full rounded-lg border border-[var(--regla)] px-4 py-3 text-[15px] leading-relaxed" rows={4} defaultValue={r.instrucciones_adicionales} />
+          {excluidas.length ? <ul className="text-sm space-y-1">{excluidas.map((a) => <li key={a.codigo} className="flex justify-between border-b border-[var(--regla)] py-2"><span>{a.nombre}</span><span className="mono text-[var(--tinta-3)]">{a.codigo}</span></li>)}</ul> : <p className="text-sm text-[var(--tinta-2)]">Ninguna. Todas las asignaturas del plan pueden recibir propuestas.</p>}
         </Hoja>
       </div>
       <div className="mt-6"><Ayuda>Los programas y la institución se identifican con el código oficial del Ministerio. <Link href="/snies" className="text-[var(--acta)] underline">Ver el registro SNIES de la universidad</Link>.</Ayuda></div>

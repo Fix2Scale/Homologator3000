@@ -1,3 +1,28 @@
+# Estado del proyecto — 26 nov 2026
+
+Rama `mvp-brief-nov`: implementa el brief de Felipe del 18 nov (must have, arquitectura y la memoria de decisiones).
+Estimación de costos y plan para el sponsor: documento "Homologator 3000 · Plan del MVP y estimación de costos" (Claude Docs).
+
+## Hecho
+- Migraciones `20261126000000_mvp_brief` (aplicada en Supabase el 26 nov) y `20261126010000_equivalencia_por_solicitud` (**pendiente de aplicar**).
+- M1 matching: preselección de candidatas (Haiku) + memoria de decisiones + juez (Sonnet 5.5), una propuesta por materia. SNIES identifica IES y programa, no materias.
+- M2 extracción de la sábana de notas (Sonnet) y de contenidos programáticos (Haiku) desde PDF, Word o foto.
+- M3 CSV para el ERP (`/api/solicitudes/[id]/csv`), solo con el estudiante de acuerdo.
+- M4 escalas de notas por institución de origen (Reglas). M5 créditos por horas ÷ 48 en la justificación.
+- M6 checklist configurable con bloqueantes. M7 resultado en PDF + enlace del estudiante (`/r/[token]`) para aceptar o apelar. M8 apelación reabre las materias apeladas con historial (`evento_solicitud`).
+- A1 memoria de decisiones, A2 costo por solicitud (`/costos`), A3 imagen Docker.
+- Syllabus del plan destino: subida por asignatura en Plan de estudios y extracción a esquema canónico.
+
+## Pendiente
+- Aplicar la migración `20261126010000` y cargar las variables de `.env.example` en Vercel.
+- Probar de punta a punta con los anexos reales de la FUA (Q1): coincidencia del juez con las decisiones de Nubia y costo real por caso.
+- Envío del enlace al estudiante por correo (hoy se copia y se envía a mano).
+- Tabla `plan_asignatura` para asignaturas compartidas entre programas (pendiente desde el 22 sep).
+- Procesamiento por lotes (50 % menos) para el juez: requiere sacar el juez del flujo síncrono.
+- Nice to have N1 (validación de documentos con alerta) y N2 (sugerencias para apelaciones).
+
+---
+
 # Estado del proyecto — 21 sep 2026 (noche)
 
 Última sesión: 21 sep 2026. Continuar el 22 sep.

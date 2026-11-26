@@ -37,38 +37,45 @@ type Ctx = {
 const ProgramasCtx = createContext<Ctx | null>(null);
 const LLAVE = "homologator.programas.v1";
 
-export function ProgramasProvider({ children }: { children: ReactNode }) {
-  const [programas, setProgramas] = useState<Programa[]>([BASE]);
-  const [activoId, setActivoId] = useState(BASE.id);
-  const [listo, setListo] = useState(false);
+/**
+ * Con Supabase el layout pasa `iniciales` (programas reales del tenant) y no se usa localStorage.
+ * Sin Supabase (modo demo) parte del programa piloto y guarda en localStorage los que se agreguen.
+ */
+export function ProgramasProvider({ children, iniciales }: { children: ReactNode; iniciales?: Programa[] }) {
+  const base = iniciales?.[0] ?? BASE;
+  const [programas, setProgramas] = useState<Programa[]>(iniciales?.length ? iniciales : [BASE]);
+  const [activoId, setActivoId] = useState(base.id);
+  const [listo, setListo] = useState(Boolean(iniciales));
 
   useEffect(() => {
+    if (iniciales) return;
     try {
       const raw = localStorage.getItem(LLAVE);
       if (raw) {
         const g = JSON.parse(raw) as { programas: Programa[]; activoId: string };
         const extra = g.programas.filter((p) => p.id !== BASE.id);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- hidratar desde localStorage solo es posible en el cliente
         setProgramas([BASE, ...extra]);
         if ([BASE, ...extra].some((p) => p.id === g.activoId)) setActivoId(g.activoId);
       }
     } catch {}
     setListo(true);
-  }, []);
+  }, [iniciales]);
   useEffect(() => {
-    if (!listo) return;
+    if (!listo || iniciales) return;
     try { localStorage.setItem(LLAVE, JSON.stringify({ programas, activoId })); } catch {}
-  }, [programas, activoId, listo]);
+  }, [programas, activoId, listo, iniciales]);
 
   const valor = useMemo<Ctx>(() => ({
     programas, listo,
-    activo: programas.find((p) => p.id === activoId) ?? BASE,
+    activo: programas.find((p) => p.id === activoId) ?? base,
     elegir: setActivoId,
     agregar: (p) => {
       const nuevo: Programa = { ...p, id: `prog-${Date.now().toString(36)}`, conDatos: false, creadoEn: new Date().toISOString().slice(0, 10) };
       setProgramas((l) => [...l, nuevo]); setActivoId(nuevo.id); return nuevo;
     },
-    quitar: (id) => { if (id === BASE.id) return; setProgramas((l) => l.filter((p) => p.id !== id)); setActivoId(BASE.id); },
-  }), [programas, activoId, listo]);
+    quitar: (id) => { if (id === base.id) return; setProgramas((l) => l.filter((p) => p.id !== id)); setActivoId(base.id); },
+  }), [programas, activoId, listo, base]);
 
   return <ProgramasCtx.Provider value={valor}>{children}</ProgramasCtx.Provider>;
 }

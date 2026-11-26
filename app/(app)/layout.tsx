@@ -1,11 +1,15 @@
 import { BarraLateral } from "@/components/barra-lateral";
 import { obtenerSesion } from "@/lib/sesion";
-import { ProgramasProvider } from "@/lib/programas-store";
+import { ProgramasProvider, type Programa } from "@/lib/programas-store";
+import { listarProgramas } from "@/lib/datos/consultas";
 
 export default async function LayoutApp({ children }: { children: React.ReactNode }) {
   const sesion = await obtenerSesion();
+  const iniciales: Programa[] | undefined = sesion.modo === "supabase" && sesion.usuario
+    ? (await listarProgramas()).map((p) => ({ id: p.id, nombre: p.nombre, tituloSnies: "", codigoInterno: p.codigo, creditos: p.creditos, periodos: null, planVersion: p.planVersion, conDatos: Boolean(p.planId), creadoEn: "" }))
+    : undefined;
   return (
-    <ProgramasProvider>
+    <ProgramasProvider iniciales={iniciales}>
     <div className="md:flex min-h-screen">
       <BarraLateral tenant={sesion.tenant} usuario={sesion.usuario} modo={sesion.modo} />
       <main className="flex-1 min-w-0">

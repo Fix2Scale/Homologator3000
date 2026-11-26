@@ -11,7 +11,10 @@ Piloto: Fundación Universidad de América (SNIES 1715), programa Ingeniería Qu
 pnpm install
 cp .env.example .env.local   # sin Supabase la app corre en modo demo con el caso real anonimizado
 pnpm dev
+pnpm test                    # pruebas de la lógica de dominio
 ```
+
+Instalación en Vercel o en la infraestructura de una universidad (Docker): [`docs/INSTALACION.md`](docs/INSTALACION.md).
 
 ## Base de datos
 Esquema en `supabase/migrations/`. Con el CLI de Supabase: `supabase link --project-ref <ref>` y `supabase db push`.

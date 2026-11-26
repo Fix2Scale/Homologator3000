@@ -4,10 +4,10 @@
  */
 
 export type HorasUnidad = {
-  horas_totales?: number;
-  horas_docencia?: number;   // directas, con docente
-  horas_autonomas?: number;  // independientes
-  creditos?: number;         // si el documento de origen ya los declara
+  horas_totales?: number | null;
+  horas_docencia?: number | null;   // directas, con docente
+  horas_autonomas?: number | null;  // independientes
+  creditos?: number | null;         // si el documento de origen ya los declara
 };
 
 export type CalculoCreditos =

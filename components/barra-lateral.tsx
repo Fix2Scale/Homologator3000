@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, FolderOpen, Grid3x3, SlidersHorizontal, LogOut, Menu, X } from "lucide-react";
+import { Home, FolderOpen, Grid3x3, SlidersHorizontal, LogOut, Menu, X, Coins } from "lucide-react";
 import { useState } from "react";
 import { SelectorPrograma } from "@/components/selector-programa";
 
@@ -10,6 +10,7 @@ const enlaces = [
   { href: "/solicitudes", texto: "Solicitudes", icono: FolderOpen },
   { href: "/plan", texto: "Plan de estudios", icono: Grid3x3 },
   { href: "/reglas", texto: "Reglas", icono: SlidersHorizontal },
+  { href: "/costos", texto: "Costos", icono: Coins },
 ];
 
 type Props = {

@@ -1,15 +1,18 @@
 import { Encabezado, Hoja, Boton, Estado, Vacio } from "@/components/ui";
-import { solicitudesDemo } from "@/lib/demo";
+import { listarSolicitudes } from "@/lib/datos/consultas";
 import { Plus, ArrowRight } from "lucide-react";
 
-export default function Solicitudes() {
+export const dynamic = "force-dynamic";
+
+export default async function Solicitudes() {
+  const solicitudes = await listarSolicitudes();
   return (
     <>
       <Encabezado titulo="Solicitudes" sub="Cada solicitud es un aspirante que pide reconocer estudios previos. Ábrela para subir documentos, analizar y decidir." accion={<Boton href="/solicitudes/nueva" tam="lg"><Plus size={18} /> Nueva homologación</Boton>} />
       <Hoja relleno={false}>
-        {solicitudesDemo.length === 0 ? <Vacio titulo="Todavía no hay solicitudes" texto="Crea la primera con el botón de arriba. Solo necesitas el nombre del aspirante y el programa al que aspira." /> : (
+        {solicitudes.length === 0 ? <Vacio titulo="Todavía no hay solicitudes" texto="Crea la primera con el botón de arriba. Solo necesitas el nombre del aspirante y el programa al que aspira." /> : (
           <ul>
-            {solicitudesDemo.map((s) => (
+            {solicitudes.map((s) => (
               <li key={s.id}>
                 <a href={`/solicitudes/${s.id}`} className="flex flex-col sm:flex-row sm:items-center gap-3 px-6 py-4 border-t border-[var(--regla)] first:border-t-0 hover:bg-[var(--hoja-2)]">
                   <div className="flex-1 min-w-0">
