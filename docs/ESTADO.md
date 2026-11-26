@@ -1,6 +1,7 @@
 # Estado del proyecto — 26 nov 2026
 
-Rama `mvp-brief-nov`: implementa el brief de Felipe del 18 nov (must have, arquitectura y la memoria de decisiones).
+En `main` y publicado en producción el 26 nov (homologator3000.vercel.app): implementa el brief de Felipe del 18 nov (must have, arquitectura y la memoria de decisiones). Prueba de punta a punta por la interfaz en producción: 20 de 20 pasos (reglas → solicitud → documentos → IA → decisión → apelación → aceptación → CSV → costos).
+Regla: solo `main` se publica en producción; las demás ramas, como preview.
 Estimación de costos y plan para el sponsor: documento "Homologator 3000 · Plan del MVP y estimación de costos" (Claude Docs).
 
 ## Hecho
@@ -14,7 +15,7 @@ Estimación de costos y plan para el sponsor: documento "Homologator 3000 · Pla
 - Syllabus del plan destino: subida por asignatura en Plan de estudios y extracción a esquema canónico.
 
 ## Pendiente
-- Aplicar la migración `20261126010000` y cargar las variables de `.env.example` en Vercel.
+- Subir `main` a GitHub (se publicó desde el computador local; GitHub sigue en cfde606).
 - Probar de punta a punta con los anexos reales de la FUA (Q1): coincidencia del juez con las decisiones de Nubia y costo real por caso.
 - Envío del enlace al estudiante por correo (hoy se copia y se envía a mano).
 - Tabla `plan_asignatura` para asignaturas compartidas entre programas (pendiente desde el 22 sep).
