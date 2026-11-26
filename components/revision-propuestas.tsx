@@ -91,8 +91,9 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
     setApeladas({ ids: [objetivo.id], motivo });
   };
   const reabrir = () => guardar(() => avanzarSolicitud(solicitudId, "reabrir_por_apelacion"), () => {
-    avanzar(transicionar(estado, "reabrir_por_apelacion", { detalle: { ronda: ronda + 1 } }));
-    setRonda((r) => r + 1);
+    avanzar(transicionar(estado, "reabrir_por_apelacion", { detalle: { ronda: real ? ronda : ronda + 1 } }));
+    // Con base de datos la ronda ya cuenta la apelación (1 + apelaciones); en demo se suma aquí.
+    if (!real) setRonda((r) => r + 1);
     // La materia apelada vuelve a quedar sin decidir para que el revisor la reconsidere.
     setDecisiones((d) => ({ ...d, ...Object.fromEntries((apeladas?.ids ?? []).map((id) => [id, undefined])) }));
     if (real) router.refresh();
@@ -135,7 +136,7 @@ export function RevisionPropuestas({ equivalencias, asignaturas, umbrales, credi
                     <div className="grid sm:grid-cols-2 gap-4 mt-4">
                       <div className="rounded-lg bg-[var(--hoja-2)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[var(--tinta-3)] mb-1">Lo que trae el aspirante</div>
-                        {e.origen.map((o) => <div key={o.nombre} className="text-sm leading-snug mb-1"><span className="font-medium">{o.nombre}</span><div className="mono text-xs text-[var(--tinta-2)]">{o.horas} h · nota {o.nota}</div></div>)}
+                        {e.origen.map((o) => <div key={o.nombre} className="text-sm leading-snug mb-1"><span className="font-medium">{o.nombre}</span><div className="mono text-xs text-[var(--tinta-2)]">{o.horas ? `${o.horas} h · ` : ""}nota {o.nota}</div></div>)}
                       </div>
                       <div className="rounded-lg border border-[var(--regla)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[var(--tinta-3)] mb-1">Asignatura del plan</div>
