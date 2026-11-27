@@ -1,0 +1,805 @@
+{
+ "institucion": "Universidad de Prueba del Caribe",
+ "solicitudId": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+ "tablas": {
+  "escala_nota": [
+   {
+    "id": "dc170b6f-b164-4585-be6c-b13337309928",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "institucion_origen_codigo": null,
+    "institucion_origen_nombre": "Universidad de Prueba del Caribe",
+    "tipo": "rangos",
+    "reglas": [
+     {
+      "nota": 1,
+      "desde": 1,
+      "hasta": 2
+     },
+     {
+      "nota": 2,
+      "desde": 3,
+      "hasta": 4
+     },
+     {
+      "nota": 3,
+      "desde": 5,
+      "hasta": 6
+     },
+     {
+      "nota": 4,
+      "desde": 7,
+      "hasta": 8
+     },
+     {
+      "nota": 5,
+      "desde": 9,
+      "hasta": 10
+     }
+    ],
+    "creado_en": "2026-11-27T16:24:11.995584+00:00",
+    "actualizado_en": "2026-11-27T16:24:11.995584+00:00"
+   }
+  ],
+  "unidad_academica_externa": [
+   {
+    "id": "b5c26404-72b1-444c-8b5f-973fdd8c134b",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "AL101",
+    "nombre": "Álgebra Lineal",
+    "creditos": 3,
+    "horas": null,
+    "canonico": {
+     "codigo": "AL101",
+     "nombre": "Álgebra Lineal",
+     "creditos": 3,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "semestre_origen": "2023-2"
+    },
+    "huella": "4d61ca2c294809766b1c71ea3b72d86510aad04daebff95955f9aa11620e70e3",
+    "primera_vez_en": "2026-11-27T16:24:29.682061+00:00",
+    "veces_vista": 1
+   },
+   {
+    "id": "bc16ad88-61dd-4211-aab9-196acc626933",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "QG101",
+    "nombre": "Química General",
+    "creditos": 4,
+    "horas": null,
+    "canonico": {
+     "codigo": "QG101",
+     "nombre": "QUÍMICA GENERAL",
+     "creditos": 4,
+     "contenidos": [
+      "modelos atómicos",
+      "configuración electrónica",
+      "periodicidad",
+      "enlace",
+      "nomenclatura",
+      "estequiometría",
+      "gases",
+      "soluciones"
+     ],
+     "descripcion": null,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "horas_docencia": 64,
+     "horas_autonomas": 128,
+     "semestre_origen": "2023-1",
+     "criterios_evaluacion": [
+      "tres parciales escritos y laboratorio"
+     ],
+     "resultados_aprendizaje": [
+      {
+       "texto": "RA1 Describe la estructura atómica y la tabla periódica."
+      },
+      {
+       "texto": "RA2 Explica enlace químico iónico y covalente."
+      },
+      {
+       "texto": "RA3 Resuelve problemas de estequiometría y balanceo de reacciones."
+      },
+      {
+       "texto": "RA4 Aplica leyes de los gases ideales."
+      }
+     ]
+    },
+    "huella": "7ed76d37eb546726c55e465bc693baf5fa4b09701c749fda5232f1181409ff02",
+    "primera_vez_en": "2026-11-27T16:24:26.939078+00:00",
+    "veces_vista": 2
+   },
+   {
+    "id": "e7df3ffb-7964-469e-86d8-c77839d25407",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "TD201",
+    "nombre": "Termodinámica para Ingenieros",
+    "creditos": 3,
+    "horas": null,
+    "canonico": {
+     "codigo": "TD201",
+     "nombre": "TERMODINÁMICA PARA INGENIEROS",
+     "creditos": 3,
+     "contenidos": [
+      "sistemas y propiedades",
+      "primera ley",
+      "sustancias puras",
+      "segunda ley",
+      "entropía",
+      "ciclos Rankine y de refrigeración"
+     ],
+     "descripcion": null,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "horas_docencia": 48,
+     "horas_autonomas": 96,
+     "semestre_origen": "2024-1",
+     "criterios_evaluacion": [
+      "parciales",
+      "taller de ciclos y proyecto final"
+     ],
+     "resultados_aprendizaje": [
+      {
+       "texto": "RA1 Aplica la primera ley a sistemas cerrados y abiertos."
+      },
+      {
+       "texto": "RA2 Evalúa propiedades de sustancias puras con tablas."
+      },
+      {
+       "texto": "RA3 Aplica la segunda ley y el concepto de entropía."
+      },
+      {
+       "texto": "RA4 Analiza ciclos de potencia y refrigeración."
+      }
+     ]
+    },
+    "huella": "b95c4682617d4d9969d4273dfa73031b0a7c35138ff9e6bc183c9b6b3ebd3c55",
+    "primera_vez_en": "2026-11-27T16:24:28.504492+00:00",
+    "veces_vista": 2
+   },
+   {
+    "id": "c5053655-7c3f-4471-80d7-bd48fcb6df3e",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "FM101",
+    "nombre": "Física Mecánica",
+    "creditos": 3,
+    "horas": null,
+    "canonico": {
+     "codigo": "FM101",
+     "nombre": "Física Mecánica",
+     "creditos": 3,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "semestre_origen": "2023-2"
+    },
+    "huella": "bf31f317b915a2d45600237d56c2a28944f85267edb5a2dcd73b6eb67ba10977",
+    "primera_vez_en": "2026-11-27T16:24:28.02459+00:00",
+    "veces_vista": 1
+   },
+   {
+    "id": "58b36e5f-02d6-479c-81f3-9ae02fc7310a",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "HU101",
+    "nombre": "Cátedra de Cultura Caribeña",
+    "creditos": 2,
+    "horas": null,
+    "canonico": {
+     "codigo": "HU101",
+     "nombre": "Cátedra de Cultura Caribeña",
+     "creditos": 2,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "semestre_origen": "2023-1"
+    },
+    "huella": "0224ec03c59b42ad20fe23b5edb3650d5fab44cb2dde1feefccf9286000f9642",
+    "primera_vez_en": "2026-11-27T16:24:29.019509+00:00",
+    "veces_vista": 1
+   },
+   {
+    "id": "cfa6e9e6-2810-4238-b0b7-7948cff4a879",
+    "institucion_codigo": null,
+    "institucion_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": null,
+    "codigo": "CD101",
+    "nombre": "Cálculo Diferencial",
+    "creditos": 4,
+    "horas": null,
+    "canonico": {
+     "codigo": "CD101",
+     "nombre": "CÁLCULO DIFERENCIAL",
+     "creditos": 4,
+     "contenidos": [
+      "funciones",
+      "límites",
+      "continuidad",
+      "derivada",
+      "regla de la cadena",
+      "aplicaciones de la derivada"
+     ],
+     "descripcion": null,
+     "institucion": "Universidad de Prueba del Caribe",
+     "horas_totales": null,
+     "horas_docencia": 64,
+     "horas_autonomas": 128,
+     "semestre_origen": "2023-1",
+     "criterios_evaluacion": [],
+     "resultados_aprendizaje": [
+      {
+       "texto": "RA1 Calcula límites y analiza continuidad."
+      },
+      {
+       "texto": "RA2 Deriva funciones algebraicas y trascendentes."
+      },
+      {
+       "texto": "RA3 Aplica la derivada a optimización y razón de cambio."
+      }
+     ]
+    },
+    "huella": "f0a7c1839ab1753a78d96095ed24aeb8759b51673fed3a1d041833416d6119cf",
+    "primera_vez_en": "2026-11-27T16:24:27.296459+00:00",
+    "veces_vista": 2
+   }
+  ],
+  "solicitud": [
+   {
+    "id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "programa_destino_id": "bfc65aff-a486-46fc-8bd7-3e4fd543103b",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "tipo": "transferencia",
+    "aspirante_nombre": "PRUEBA Claude (borrar)",
+    "aspirante_documento_tipo": "CC",
+    "aspirante_documento": "0000000000",
+    "institucion_origen_codigo": null,
+    "institucion_origen_nombre": "Universidad de Prueba del Caribe",
+    "programa_origen": "Ingeniería Química",
+    "estado": "en_revision",
+    "observaciones": null,
+    "creado_por": "4cc76979-119c-4bef-ab4e-a779eac11d46",
+    "creado_en": "2026-11-27T16:24:14.545028+00:00",
+    "actualizado_en": "2026-11-27T16:25:45.185+00:00"
+   }
+  ],
+  "documento": [
+   {
+    "id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "tipo": "certificado_notas",
+    "nombre_archivo": "sabana_prueba.pdf",
+    "archivo_path": "7ff7d789-f9e8-4609-a981-af5f10ab54ea/0b7c8844-a9d7-4075-abbb-4ebd46745b95/e11030de-7b19-4590-98fc-cca8b62887b1-sabana_prueba.pdf",
+    "mime": "application/pdf",
+    "texto_extraido": null,
+    "estado": "extraido",
+    "error": "El certificado no indica explícitamente si cada materia fue aprobada o reprobada, por lo que aprobada=null en todas. Según la escala descrita (aprobatoria 6), Álgebra Lineal (nota 4) quedaría por debajo del mínimo, pero el documento no la marca como reprobada. · El certificado no incluye intensidad horaria (horas).",
+    "creado_en": "2026-11-27T16:24:17.555687+00:00"
+   },
+   {
+    "id": "b70ecfe8-c9ae-4c1c-80b0-67eadeeb558a",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "tipo": "plan_estudios",
+    "nombre_archivo": "contenidos_prueba.pdf",
+    "archivo_path": "7ff7d789-f9e8-4609-a981-af5f10ab54ea/0b7c8844-a9d7-4075-abbb-4ebd46745b95/81294044-5e96-4bc5-8ad4-fe6deb27e211-contenidos_prueba.pdf",
+    "mime": "application/pdf",
+    "texto_extraido": null,
+    "estado": "extraido",
+    "error": "El documento no indica el código de institución ni datos de periodo; institucion se transcribe del encabezado. · Las horas vienen por periodo, no por semana; horas_totales no se declara en el documento y se dejó en null. · CD101 no tiene evaluación indicada en el documento; criterios_evaluacion queda vacío. · El documento se identifica como ficticio para pruebas en su encabezado.",
+    "creado_en": "2026-11-27T16:24:20.833765+00:00"
+   }
+  ],
+  "solicitud_unidad": [
+   {
+    "id": "59d51249-3501-4f7a-8765-a095c9146663",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "bc16ad88-61dd-4211-aab9-196acc626933",
+    "nota_original": "9",
+    "nota_normalizada": 5,
+    "aprobada": true
+   },
+   {
+    "id": "27b5bce2-ac2a-4c28-bff1-10aebdd1d2cf",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "cfa6e9e6-2810-4238-b0b7-7948cff4a879",
+    "nota_original": "7",
+    "nota_normalizada": 4,
+    "aprobada": true
+   },
+   {
+    "id": "bcd66d8c-787a-4c8f-a0c9-9be882783917",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "c5053655-7c3f-4471-80d7-bd48fcb6df3e",
+    "nota_original": "8",
+    "nota_normalizada": 4,
+    "aprobada": true
+   },
+   {
+    "id": "3e6fc474-c763-4a57-b551-7d3d04ff23bb",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "e7df3ffb-7964-469e-86d8-c77839d25407",
+    "nota_original": "9",
+    "nota_normalizada": 5,
+    "aprobada": true
+   },
+   {
+    "id": "1bbf0e7b-013c-4344-8359-da8d9014ae2d",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "58b36e5f-02d6-479c-81f3-9ae02fc7310a",
+    "nota_original": "10",
+    "nota_normalizada": 5,
+    "aprobada": true
+   },
+   {
+    "id": "88bb5db8-1d54-480d-b28f-b42bbd11da40",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "documento_id": "ccc0a7ec-2fa6-4d51-aa2d-1467f143ed6c",
+    "unidad_externa_id": "b5c26404-72b1-444c-8b5f-973fdd8c134b",
+    "nota_original": "4",
+    "nota_normalizada": 2,
+    "aprobada": false
+   }
+  ],
+  "equivalencia": [
+   {
+    "id": "80a004c7-8004-4b7d-b374-dc2ac4f31396",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "cobertura_ra": 75,
+    "cobertura_contenidos": 75,
+    "cobertura_global": 75,
+    "veredicto_ia": "parcial",
+    "confianza_ia": 0.4,
+    "justificacion_ia": "El destino no tiene syllabus cargado, así que se compara solo por nombre y créditos y la confianza es baja. Química General (4 créditos, 64 h docencia + 128 h autónomas = 192 h) coincide en créditos (4 × 48 = 192 h) y en nombre aproximado con Química I, y sus contenidos (estructura atómica, periodicidad, enlace, estequiometría, gases) son los típicos de un primer curso. Sin syllabus no se puede confirmar la cobertura completa, por lo que se propone parcial y el director debe verificar los contenidos.",
+    "evidencia": {
+     "pares": [
+      {
+       "relacion": "Coincidencia de créditos y de nivel introductorio; contenidos probables, no verificables.",
+       "fragmento_destino": "Química I, 4 créditos, semestre 1 (sin syllabus)",
+       "fragmento_externo": "Química General, 4 créditos, 192 h totales; contenidos: modelos atómicos, enlace, estequiometría, gases, soluciones"
+      }
+     ],
+     "faltantes": [
+      "Syllabus del destino no disponible: no se pueden verificar RA ni contenidos",
+      "Posibles componentes de laboratorio no evidenciados en el origen"
+     ],
+     "intensidad": "(64 h directas + 128 h independientes) ÷ 48 = 4 frente a 4 créditos del destino",
+     "alternativas": [
+      {
+       "codigo": "317",
+       "cobertura_global": 30
+      },
+      {
+       "codigo": "318",
+       "cobertura_global": 0
+      }
+     ]
+    },
+    "veredicto_humano": null,
+    "revisado_por": null,
+    "revisado_en": null,
+    "observaciones_humano": null,
+    "modelo": "claude-sonnet-5-5",
+    "creado_en": "2026-11-27T16:25:00.707819+00:00",
+    "clave_reutilizacion": "64fd56cf65cc7d11b9454ccd048a462ec884f4792b63706f8972746ebd13b03d",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "solicitud_unidad_id": "59d51249-3501-4f7a-8765-a095c9146663",
+    "origen_propuesta": "ia"
+   },
+   {
+    "id": "846affcf-5cfe-4930-929a-6c71480b249c",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "cobertura_ra": 70,
+    "cobertura_contenidos": 70,
+    "cobertura_global": 70,
+    "veredicto_ia": "parcial",
+    "confianza_ia": 0.35,
+    "justificacion_ia": "El destino 120 no tiene syllabus cargado, por lo que se compara solo por nombre y créditos y la confianza es baja. El origen declara el RA3 (optimización y razón de cambio) y el contenido 'aplicaciones de la derivada', lo que coincide con 'Aplicaciones del cálculo'. Las horas del origen (192 h, 4 créditos) superan las del destino (3 créditos, 144 h). Aun así, el destino podría incluir integrales y sus aplicaciones, que el origen no cubre; se requiere el syllabus para confirmar.",
+    "evidencia": {
+     "pares": [
+      {
+       "relacion": "Coincidencia temática por nombre en aplicaciones de la derivada; alcance total del destino no verificable.",
+       "fragmento_destino": "Aplicaciones del cálculo (3 créditos, sin syllabus)",
+       "fragmento_externo": "RA3 Aplica la derivada a optimización y razón de cambio; contenido: aplicaciones de la derivada"
+      }
+     ],
+     "faltantes": [
+      "Syllabus del destino no disponible para verificar resultados de aprendizaje",
+      "Posibles temas de integración y sus aplicaciones no cubiertos por el origen"
+     ],
+     "intensidad": "(64 h directas + 128 h independientes) ÷ 48 = 4 frente a 3 créditos del destino",
+     "alternativas": [
+      {
+       "codigo": "119",
+       "cobertura_global": 60
+      }
+     ]
+    },
+    "veredicto_humano": null,
+    "revisado_por": null,
+    "revisado_en": null,
+    "observaciones_humano": null,
+    "modelo": "claude-sonnet-5-5",
+    "creado_en": "2026-11-27T16:25:13.121853+00:00",
+    "clave_reutilizacion": "fe75f71e73f25ebbe14d9a54e839d628f57a568e8562bb94aa7232b1862a245f",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "solicitud_unidad_id": "27b5bce2-ac2a-4c28-bff1-10aebdd1d2cf",
+    "origen_propuesta": "ia"
+   },
+   {
+    "id": "dfe6cb9e-cacf-47b0-b160-a11b84a6ae43",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "cobertura_ra": 0,
+    "cobertura_contenidos": 0,
+    "cobertura_global": 75,
+    "veredicto_ia": "parcial",
+    "confianza_ia": 0.35,
+    "justificacion_ia": "El destino 229 (Física Mecánica, 3 créditos) no tiene syllabus cargado, así que la comparación se hizo solo por nombre y créditos, que coinciden. El origen no trae resultados de aprendizaje, contenidos ni horas (docencia, autónomas, totales), por lo que no se puede verificar la equivalencia de 144 horas ni la cobertura temática. La confianza es baja y el veredicto es provisional: se recomienda solicitar el syllabus o contenido programático del origen antes de decidir.",
+    "evidencia": {
+     "pares": [
+      {
+       "relacion": "Coincidencia de nombre y créditos; no hay información de resultados de aprendizaje ni contenidos para contrastar.",
+       "fragmento_destino": "Física Mecánica, 3 créditos",
+       "fragmento_externo": "Física Mecánica, 3 créditos"
+      }
+     ],
+     "faltantes": [
+      "Resultados de aprendizaje del origen no informados",
+      "Contenidos del origen no informados",
+      "Horas de docencia y autónomas del origen no informadas (se esperan 144 h por 3 créditos)",
+      "Syllabus del destino no cargado, sin RA ni contenidos de referencia"
+     ],
+     "intensidad": "3 créditos declarados por la institución de origen frente a 3 créditos del destino",
+     "alternativas": []
+    },
+    "veredicto_humano": null,
+    "revisado_por": null,
+    "revisado_en": null,
+    "observaciones_humano": null,
+    "modelo": "claude-sonnet-5-5",
+    "creado_en": "2026-11-27T16:25:22.728055+00:00",
+    "clave_reutilizacion": "a1cf399cd7a8adfc0e7d81777a106bf80e9814f0e8004b3b715d276b9fbedd01",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "solicitud_unidad_id": "bcd66d8c-787a-4c8f-a0c9-9be882783917",
+    "origen_propuesta": "ia"
+   },
+   {
+    "id": "320f9c70-5b13-430e-80ae-19cf95b5a35e",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "cobertura_ra": 80,
+    "cobertura_contenidos": 80,
+    "cobertura_global": 80,
+    "veredicto_ia": "parcial",
+    "confianza_ia": 0.4,
+    "justificacion_ia": "El destino 322 no tiene syllabus cargado, así que la comparación se hace solo por nombre y créditos, y la confianza es baja. 'Termodinámica para Ingenieros' coincide en nombre con 'Termodinámica' y en créditos (3). Las horas del origen (48 de docencia + 96 autónomas = 144 h) equivalen a 3 créditos de 48 h, sin déficit. Sin RA ni contenidos del destino no se puede confirmar una cobertura de 90% o más, por lo que se propone parcial para revisión del director.",
+    "evidencia": {
+     "pares": [
+      {
+       "relacion": "Coinciden nombre temático y créditos; el contenido del destino no se puede verificar.",
+       "fragmento_destino": "Termodinámica, 3 créditos, semestre 4",
+       "fragmento_externo": "Termodinámica para Ingenieros, 3 créditos, 144 h (48 docencia + 96 autónomas)"
+      }
+     ],
+     "faltantes": [
+      "No verificable: el destino no tiene syllabus con RA ni contenidos para contrastar"
+     ],
+     "intensidad": "(48 h directas + 96 h independientes) ÷ 48 = 3 frente a 3 créditos del destino",
+     "alternativas": [
+      {
+       "codigo": "230",
+       "cobertura_global": 50
+      }
+     ]
+    },
+    "veredicto_humano": null,
+    "revisado_por": null,
+    "revisado_en": null,
+    "observaciones_humano": null,
+    "modelo": "claude-sonnet-5-5",
+    "creado_en": "2026-11-27T16:25:35.174657+00:00",
+    "clave_reutilizacion": "ce81c77026c193873b185c465fa730f2505c8600d1541b7b855bf91bffe8e396",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "solicitud_unidad_id": "3e6fc474-c763-4a57-b551-7d3d04ff23bb",
+    "origen_propuesta": "ia"
+   },
+   {
+    "id": "02746df5-b0db-43d8-8db4-5ace7f7659a0",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "plan_destino_id": "7673bdc7-c8b5-492e-9185-550f94fff3a1",
+    "cobertura_ra": 0,
+    "cobertura_contenidos": 0,
+    "cobertura_global": 5,
+    "veredicto_ia": "no_homologa",
+    "confianza_ia": 0.4,
+    "justificacion_ia": "El destino 415 (El Estado Colombiano y la Constitución, 1 crédito) no tiene syllabus cargado, por lo que se compara solo por nombre y créditos, y la confianza es baja. La materia de origen, Cátedra de Cultura Caribeña (2 créditos), no declara resultados de aprendizaje, contenidos ni horas. Por nombre, su temática cultural regional no se corresponde con la organización del Estado ni con la Constitución. Los 2 créditos del origen superan el crédito del destino, pero eso no compensa la falta de afinidad temática.",
+    "evidencia": {
+     "pares": [
+      {
+       "relacion": "Los nombres indican áreas distintas: cultura regional frente a estructura estatal y derecho constitucional. No hay información que permita sustentar equivalencia.",
+       "fragmento_destino": "El Estado Colombiano y la Constitución (1 crédito, sin syllabus)",
+       "fragmento_externo": "Cátedra de Cultura Caribeña (2 créditos, sin RA ni contenidos)"
+      }
+     ],
+     "faltantes": [
+      "Resultados de aprendizaje del destino (no disponibles por falta de syllabus)",
+      "Evidencia de contenidos sobre estructura del Estado colombiano",
+      "Evidencia de contenidos sobre la Constitución Política de 1991",
+      "Horas de trabajo del origen (docencia y autónomas) no informadas"
+     ],
+     "intensidad": "2 créditos declarados por la institución de origen frente a 1 créditos del destino",
+     "alternativas": []
+    },
+    "veredicto_humano": null,
+    "revisado_por": null,
+    "revisado_en": null,
+    "observaciones_humano": null,
+    "modelo": "claude-sonnet-5-5",
+    "creado_en": "2026-11-27T16:25:44.8042+00:00",
+    "clave_reutilizacion": "907f2698b0112cf2816228ba9ba5309b3af34d3fd87c273a59b7ab43fbb1b95f",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "solicitud_unidad_id": "1bbf0e7b-013c-4344-8359-da8d9014ae2d",
+    "origen_propuesta": "ia"
+   }
+  ],
+  "equivalencia_asignatura": [
+   {
+    "equivalencia_id": "80a004c7-8004-4b7d-b374-dc2ac4f31396",
+    "asignatura_id": "8fc50f45-98ef-4502-99ec-b413e532540b"
+   },
+   {
+    "equivalencia_id": "846affcf-5cfe-4930-929a-6c71480b249c",
+    "asignatura_id": "faccaa21-ff71-41ea-9f3c-e67470204ce2"
+   },
+   {
+    "equivalencia_id": "dfe6cb9e-cacf-47b0-b160-a11b84a6ae43",
+    "asignatura_id": "aff6f437-1a1e-4e10-aef1-bfdd41b9cdbe"
+   },
+   {
+    "equivalencia_id": "320f9c70-5b13-430e-80ae-19cf95b5a35e",
+    "asignatura_id": "8044f79c-f709-4091-a4b1-2cb78070654a"
+   },
+   {
+    "equivalencia_id": "02746df5-b0db-43d8-8db4-5ace7f7659a0",
+    "asignatura_id": "d21445bc-2547-41da-a85e-c0a82f8490b9"
+   }
+  ],
+  "equivalencia_unidad_externa": [
+   {
+    "equivalencia_id": "80a004c7-8004-4b7d-b374-dc2ac4f31396",
+    "unidad_externa_id": "bc16ad88-61dd-4211-aab9-196acc626933"
+   },
+   {
+    "equivalencia_id": "846affcf-5cfe-4930-929a-6c71480b249c",
+    "unidad_externa_id": "cfa6e9e6-2810-4238-b0b7-7948cff4a879"
+   },
+   {
+    "equivalencia_id": "dfe6cb9e-cacf-47b0-b160-a11b84a6ae43",
+    "unidad_externa_id": "c5053655-7c3f-4471-80d7-bd48fcb6df3e"
+   },
+   {
+    "equivalencia_id": "320f9c70-5b13-430e-80ae-19cf95b5a35e",
+    "unidad_externa_id": "e7df3ffb-7964-469e-86d8-c77839d25407"
+   },
+   {
+    "equivalencia_id": "02746df5-b0db-43d8-8db4-5ace7f7659a0",
+    "unidad_externa_id": "58b36e5f-02d6-479c-81f3-9ae02fc7310a"
+   }
+  ],
+  "evento_solicitud": [
+   {
+    "id": "27bb1250-3ad0-4a85-b376-4c9790c52b1b",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "tipo": "estado",
+    "estado_anterior": "documentos_cargados",
+    "estado_nuevo": "analizando",
+    "detalle": {
+     "accion": "analizar",
+     "faltan": [
+      "Certificado de buena conducta"
+     ],
+     "incompleta": true
+    },
+    "actor_id": "4cc76979-119c-4bef-ab4e-a779eac11d46",
+    "creado_en": "2026-11-27T16:24:42.871308+00:00"
+   }
+  ],
+  "consumo_ia": [
+   {
+    "id": "0fc01995-7772-4508-8845-516026ca132b",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "65f0186f-9f9a-49c3-8476-c1fac06f7fc6",
+    "paso": "extraer_notas",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 3429,
+    "tokens_salida": 631,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.013168,
+    "creado_en": "2026-11-27T16:24:26.389513+00:00"
+   },
+   {
+    "id": "d6f35591-52fd-4b49-8dc7-d6725f62350a",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "2d96b0a9-30d8-4eb9-9ec9-a413a21c38b1",
+    "paso": "extraer_contenido",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 3690,
+    "tokens_salida": 977,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000858,
+    "creado_en": "2026-11-27T16:24:37.651337+00:00"
+   },
+   {
+    "id": "c674dcf4-ca86-4740-8701-c422e64daa6d",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "c8f8e74d-4023-4cf1-885e-0389245b80e9",
+    "paso": "preseleccion",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 2357,
+    "tokens_salida": 207,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000339,
+    "creado_en": "2026-11-27T16:24:51.12093+00:00"
+   },
+   {
+    "id": "15b667ef-456d-48a4-b8d4-1c1ca9fc2412",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "c8f8e74d-4023-4cf1-885e-0389245b80e9",
+    "paso": "juez",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 1963,
+    "tokens_salida": 1261,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.016536,
+    "creado_en": "2026-11-27T16:25:00.5677+00:00"
+   },
+   {
+    "id": "19246670-38d5-439a-8d32-08a91272535e",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "a6f1e38f-3cbd-47f2-be4d-16f58bcf106e",
+    "paso": "preseleccion",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 2321,
+    "tokens_salida": 152,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000308,
+    "creado_en": "2026-11-27T16:25:06.176751+00:00"
+   },
+   {
+    "id": "d77fdc77-b87d-4e24-8404-7eaeaac86d0b",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "a6f1e38f-3cbd-47f2-be4d-16f58bcf106e",
+    "paso": "juez",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 499,
+    "tokens_salida": 955,
+    "tokens_cache_lectura": 1332,
+    "lote": false,
+    "costo_usd": 0.010681,
+    "creado_en": "2026-11-27T16:25:12.845632+00:00"
+   },
+   {
+    "id": "948f68e4-4dd4-490c-915c-fed96bfeebcb",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "d56d7306-3108-46a0-ab98-fb6363037a56",
+    "paso": "preseleccion",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 2195,
+    "tokens_salida": 66,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000253,
+    "creado_en": "2026-11-27T16:25:18.267315+00:00"
+   },
+   {
+    "id": "b40bf39a-2889-4189-840b-93ebb45a59aa",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "d56d7306-3108-46a0-ab98-fb6363037a56",
+    "paso": "juez",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 251,
+    "tokens_salida": 472,
+    "tokens_cache_lectura": 1332,
+    "lote": false,
+    "costo_usd": 0.005355,
+    "creado_en": "2026-11-27T16:25:22.608368+00:00"
+   },
+   {
+    "id": "a0ed1783-02e8-40f3-8d92-fa76057b4466",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "8906a7c4-88b4-4b09-96d4-638d18247433",
+    "paso": "preseleccion",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 2377,
+    "tokens_salida": 153,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000314,
+    "creado_en": "2026-11-27T16:25:27.652858+00:00"
+   },
+   {
+    "id": "8a7a1dae-6109-44ef-8734-3a43b91e8850",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "8906a7c4-88b4-4b09-96d4-638d18247433",
+    "paso": "juez",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 544,
+    "tokens_salida": 883,
+    "tokens_cache_lectura": 1332,
+    "lote": false,
+    "costo_usd": 0.010051,
+    "creado_en": "2026-11-27T16:25:34.895027+00:00"
+   },
+   {
+    "id": "80d16d99-783d-4029-a103-8f09cd67036f",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "9633768b-504d-4d87-809e-7f30d2f2d8ae",
+    "paso": "preseleccion",
+    "modelo": "claude-haiku-5-5",
+    "tokens_entrada": 2203,
+    "tokens_salida": 118,
+    "tokens_cache_lectura": 0,
+    "lote": false,
+    "costo_usd": 0.000279,
+    "creado_en": "2026-11-27T16:25:39.666488+00:00"
+   },
+   {
+    "id": "83acfad5-9ef1-4a79-85d0-604ec7f89540",
+    "tenant_id": "7ff7d789-f9e8-4609-a981-af5f10ab54ea",
+    "solicitud_id": "0b7c8844-a9d7-4075-abbb-4ebd46745b95",
+    "trabajo_id": "9633768b-504d-4d87-809e-7f30d2f2d8ae",
+    "paso": "juez",
+    "modelo": "claude-sonnet-5-5",
+    "tokens_entrada": 267,
+    "tokens_salida": 549,
+    "tokens_cache_lectura": 1332,
+    "lote": false,
+    "costo_usd": 0.006157,
+    "creado_en": "2026-11-27T16:25:44.468457+00:00"
+   }
+  ]
+ },
+ "archivos": {
+  "7ff7d789-f9e8-4609-a981-af5f10ab54ea/0b7c8844-a9d7-4075-abbb-4ebd46745b95/e11030de-7b19-4590-98fc-cca8b62887b1-sabana_prueba.pdf": "JVBERi0xLjcKJYGBgYEKCjYgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCA2NjcKPj4Kc3RyZWFtCnicpVXbitRAEH3PV+RZELuu3Q0i6KQHH3wR5gdE1kXRhxXx+z3Vyc4462TIrITcKpXqOudUVT8M7w5DGuP4eT+8en/3/ffdr6+fP73MqRYtKZc6UhoPXwbW8fBhoO5Ko6WxJNh/DK/NtGk1VzM20aqqpMoJd+NkCVZTU1aabbrDXZSM4cvhw1P/sleB5wSPZniDzeEheMYV5z6i9f/oPK7Jm/HwbTi8GNph+Dg8rGGqWdkLm5c1TLlYx6TiljmrV3ec4uTqWB9X5Nvfd399E9z33vDPxkw4pVSS1eKrmeSF3ZQZsTOu5JOTvAUvFWtlN1xr5NlgByOUDU/TnNNWRsCoV055NQ9bGAG2rBkyIz55AzfWcwH7iFFDla6bXVY+DgWHLogxRe6IsO8RRIWTXDi2YchgwET8CpeajhgW7eialnvxFpnNHhK+FHdJ3JBv8z1y79Y8qwNtAg2e66yQOLdt2Re1RCXRFQV4VmBjPEdVZSp5vcZpYUOAM9TMUdldH8rS31vgCV59Ue55h6Wozt4belxDUK811u2MyWJdON2G0QqrO4usYvQ6c2akOXSTI47zLsHKcx91rL67HaOwxCk8ndYQvehZt6EjzN3opmyr6Mqjgqrn6FRaVHP02C4Y13mCBbpAKb13b0B5A7q8sVtLKZUIfbeKzpeJ4zo9Qedt6hU6KxdTJPC2R8t/aMdHm1z0LFvnaYUmlVc3TbdlrGNG9uVPhaldpqk3CwZ8o1OR5hg1vRmfjv5TC62A0zPpLoPbWJicU6FasdWvopNFumL2b2HGluE645hHq/ZCPY0abLvUBwbKdU/XJL1YmHzRk7ZuJJ4xtwu76yo+XhqPdHeObxdtF7rwgiS2FIyV5w2Vm0pTz9D9AUYoEX0KZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovVHlwZSAvT2JqU3RtCi9OIDUKL0ZpcnN0IDI2Ci9MZW5ndGggNDY0Cj4+CnN0cmVhbQp4nNVU32vcMAx+91+hx+1hWHb8cxwH17tkg1FW2sHGxh7SxBwZxR6Jb3T//eTk2lKasecRRCx9kmxJHxKAIEEpqMA6UKArCRqMULDZMP7p988A/Ko9honxD0M/wTdCEa7hO+P7dIoZBNtu2ZPvvs3tXTqyJQhEcX7wuBpTf+rCCJumbhpEi4hGkRhEeaD/nsSTSNIJk47OJFadhWy2Qqx2hDWLGLvEFHz21ef4mv7ka4rPYfFVbtEf7y131UsO+a/3+C3jl6k/tDnAq8NbidIIQUKXCPf1NbVjDG1O/29x8/uHFP9a4bM5Nylmxm9Ot3lWi1EwftFOoSDA34e7XyEPXct4HbvUD/EI/PMQd3EaHgzPMxbCFNqMobBq5g2/DlM6jR0RqfjNmcvhMfkbi95R5dZ54u4c8oR5q6RxUhv3EisTcKi9M2txGpXxEu1LzGordVWZtTinNDUKxVqcM3SXFc6uvEU7qYyRVbWCCapOSyWsXnmLc84LQUxYq8FXSnm50hZp0QnvvV4pgchCtUlj1BmjCfEvH29/hG7ufFHr+/zuJheSLIZiuwz90F6ke1oPSJ/2GpySZUnsYky5rI15YcRMwy2aOS8RCv4DimIbeQplbmRzdHJlYW0KZW5kb2JqCgo4IDAgb2JqCjw8Ci9TaXplIDkKL1Jvb3QgMiAwIFIKL0luZm8gMyAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0MQovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCA5IF0KPj4Kc3RyZWFtCnicY2Bg+P+fiYGdgQFEMIIIJhDBDCJYGBkEGICCX4AEqxYDAwBh3gNuCmVuZHN0cmVhbQplbmRvYmoKCnN0YXJ0eHJlZgoxMzIyCiUlRU9G",
+  "7ff7d789-f9e8-4609-a981-af5f10ab54ea/0b7c8844-a9d7-4075-abbb-4ebd46745b95/81294044-5e96-4bc5-8ad4-fe6deb27e211-contenidos_prueba.pdf": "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"
+ }
+}

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Home, FolderOpen, Grid3x3, SlidersHorizontal, LogOut, Menu, X, Coins } from "lucide-react";
 import { useState } from "react";
 import { SelectorPrograma } from "@/components/selector-programa";
+import { BotonReiniciarDemo } from "@/components/boton-reiniciar-demo";
 
 const enlaces = [
   { href: "/", texto: "Inicio", icono: Home, exacto: true },
@@ -17,9 +18,10 @@ type Props = {
   tenant: { nombre: string; branding: { color: string; nombreCorto: string } };
   usuario: { correo: string; nombre: string; rol: string } | null;
   modo: "demo" | "supabase";
+  puedeReiniciarDemo?: boolean;
 };
 
-export function BarraLateral({ tenant, usuario, modo }: Props) {
+export function BarraLateral({ tenant, usuario, modo, puedeReiniciarDemo = false }: Props) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const activo = (e: (typeof enlaces)[number]) => (e.exacto ? ruta === e.href : ruta.startsWith(e.href) || (e.href === "/solicitudes" && ruta.startsWith("/homologacion")) || (e.href === "/plan" && ruta.startsWith("/programas")));
@@ -42,6 +44,7 @@ export function BarraLateral({ tenant, usuario, modo }: Props) {
         ))}
       </nav>
       <div className="px-5 py-4 border-t border-[var(--regla)] text-xs text-[var(--tinta-3)] space-y-2">
+        {puedeReiniciarDemo && <BotonReiniciarDemo />}
         {usuario && (
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0"><div className="truncate text-[var(--tinta)] text-sm">{usuario.nombre}</div><div className="truncate capitalize">{usuario.rol}</div></div>
