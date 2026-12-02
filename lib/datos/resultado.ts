@@ -13,12 +13,12 @@ export const hashToken = (token: string) => createHash("sha256").update(token).d
 export type LineaResultado = { equivalencia_id: string; codigo: string; asignatura: string; creditos: number; semestre: number; decision: "homologa" | "parcial" | "no_homologa"; nota: number | null; origen: string };
 export type Resultado = {
   solicitud: { id: string; tenant_id: string; aspirante: string; documento: string; institucion: string; programa: string; estado: string; programa_codigo: string; plan_version: string };
-  universidad: string; lineas: LineaResultado[]; creditosHomologados: number; creditosPrograma: number;
+  universidad: string; logo: string | null; lineas: LineaResultado[]; creditosHomologados: number; creditosPrograma: number;
 };
 
 export async function cargarResultado(db: SupabaseClient, solicitudId: string): Promise<Resultado | null> {
   const { data: s } = await db.from("solicitud")
-    .select("id, tenant_id, estado, aspirante_nombre, aspirante_documento_tipo, aspirante_documento, institucion_origen_nombre, programa:programa_destino_id (nombre, codigo_interno, creditos_totales), plan:plan_destino_id (version), tenant:tenant_id (nombre)")
+    .select("id, tenant_id, estado, aspirante_nombre, aspirante_documento_tipo, aspirante_documento, institucion_origen_nombre, programa:programa_destino_id (nombre, codigo_interno, creditos_totales), plan:plan_destino_id (version), tenant:tenant_id (nombre, branding)")
     .eq("id", solicitudId).maybeSingle();
   if (!s) return null;
   const { data: eqs } = await db.from("equivalencia")
@@ -44,6 +44,7 @@ export async function cargarResultado(db: SupabaseClient, solicitudId: string): 
       plan_version: (s.plan as unknown as { version: string } | null)?.version ?? "",
     },
     universidad: (s.tenant as unknown as { nombre: string } | null)?.nombre ?? "",
+    logo: (s.tenant as unknown as { branding: { logo?: string | null } | null } | null)?.branding?.logo ?? null,
     lineas: lineasUnicas,
     creditosHomologados: lineasUnicas.filter((l) => l.decision === "homologa").reduce((n, l) => n + l.creditos, 0),
     creditosPrograma: programa?.creditos_totales ?? 0,
@@ -61,6 +62,14 @@ export async function pdfResultado(r: Resultado, fecha = new Date()): Promise<Ui
   const texto = (t: string, x: number, tam = 10, fuente = normal, color = tinta) => pagina.drawText(t, { x, y, size: tam, font: fuente, color });
   const cortar = (t: string, max: number, tam = 9) => { let s = t; while (s.length > 3 && normal.widthOfTextAtSize(s, tam) > max) s = s.slice(0, -2); return s === t ? t : `${s.trimEnd()}…`; };
 
+  // Logo de la marca (PNG, ver pestaña Marca) arriba a la derecha; si falla, el PDF sale sin él.
+  if (r.logo?.startsWith("data:image/png;base64,")) {
+    try {
+      const img = await pdf.embedPng(Buffer.from(r.logo.split(",")[1], "base64"));
+      const { width, height } = img.scaleToFit(70, 46);
+      pagina.drawImage(img, { x: 547 - width, y: 802 - height, width, height });
+    } catch { /* logo ilegible: seguimos sin él */ }
+  }
   texto(r.universidad, 48, 11, negrita); y -= 22;
   texto("Resultado de homologación", 48, 18, negrita); y -= 26;
   texto(`${r.solicitud.aspirante} · ${r.solicitud.documento}`, 48, 10); y -= 15;

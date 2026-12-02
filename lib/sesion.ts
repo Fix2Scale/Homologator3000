@@ -1,10 +1,11 @@
 import { crearClienteServidor, supabaseConfigurado } from "@/lib/supabase/server";
 import { tenantDemo } from "@/lib/demo";
+import type { Branding } from "@/lib/marca";
 
 export type Sesion = {
   modo: "demo" | "supabase";
   usuario: { id: string; correo: string; nombre: string; rol: string } | null;
-  tenant: { id: string; slug: string; nombre: string; branding: { color: string; nombreCorto: string } };
+  tenant: { id: string; slug: string; nombre: string; branding: Branding };
 };
 
 export async function obtenerSesion(): Promise<Sesion> {

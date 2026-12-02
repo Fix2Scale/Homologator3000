@@ -21,7 +21,11 @@ export default async function PaginaRespuesta({ params }: { params: Promise<{ to
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-10">
-      <p className="text-sm text-[var(--tinta-2)]">{resultado.universidad}</p>
+      <div className="flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element -- logo guardado como data URL en la marca de la universidad */}
+        {resultado.logo && <img src={resultado.logo} alt="" className="h-10 w-10 rounded-lg object-contain" />}
+        <p className="text-sm text-[var(--tinta-2)]">{resultado.universidad}</p>
+      </div>
       <h1 className="text-[2rem] leading-tight font-semibold mt-1">Tu resultado de homologación</h1>
       <p className="text-[15px] text-[var(--tinta-2)] mt-2">{resultado.solicitud.aspirante}: de {resultado.solicitud.institucion} a {resultado.solicitud.programa}.</p>
 

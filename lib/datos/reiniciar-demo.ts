@@ -3,25 +3,21 @@ import { revalidatePath } from "next/cache";
 import { obtenerSesion } from "@/lib/sesion";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 import caso from "@/lib/demo-reinicio/caso.json";
+import { esDesarrollador } from "@/lib/datos/desarrollador";
 
 /**
  * "Reiniciar demo": borra el caso ficticio (y lo que se hizo con él durante el demo) y lo
  * restaura tal como quedó en la foto de lib/demo-reinicio/caso.json: en revisión, con las
  * propuestas de la IA esperando decisión. No llama a la IA, así que es instantáneo y gratis.
- * Solo lo pueden usar los correos de DEMO_REINICIO_CORREOS (separados por coma).
+ * Solo lo pueden usar los desarrolladores (ver desarrollador.ts).
  */
 
 type Fila = Record<string, unknown>;
 
-export async function puedeReiniciarDemo(correo: string | undefined) {
-  const permitidos = (process.env.DEMO_REINICIO_CORREOS ?? "").split(",").map((c) => c.trim().toLowerCase()).filter(Boolean);
-  return Boolean(correo && permitidos.includes(correo.toLowerCase()));
-}
-
 export async function reiniciarDemo(): Promise<{ ok: true; solicitudId: string } | { ok: false; error: string }> {
   try {
     const sesion = await obtenerSesion();
-    if (!sesion.usuario || !(await puedeReiniciarDemo(sesion.usuario.correo))) return { ok: false, error: "Tu usuario no puede reiniciar el demo." };
+    if (!sesion.usuario || !esDesarrollador(sesion.usuario.correo)) return { ok: false, error: "Tu usuario no puede reiniciar el demo." };
     const tenantId = sesion.tenant.id;
     const t = caso.tablas as Record<string, Fila[]>;
     if (t.solicitud[0].tenant_id !== tenantId) return { ok: false, error: "El caso de demo es de otra universidad." };
